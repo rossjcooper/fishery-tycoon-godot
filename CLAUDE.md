@@ -1,0 +1,45 @@
+# Fishery Tycoon (Godot): notes for Claude
+
+This is the Godot 4 rebuild of the web game in `rossjcooper/fishery-tycoon` (one file, `index.html`;
+its `HANDOVER.md` describes every system). The web game is the reference: the Godot sim must match it.
+The conversion plan is the doc "Fishery Tycoon: Godot conversion guide" (10 phases, simulation first).
+
+## Owner's standing rules
+- Commit directly to `main` (no pull requests) unless told otherwise.
+- **Building sound:** every building action (swims, aerators, and anything buildable in future) plays the
+  construction recording, `assets/audio/construction.mp3`, via `Sound.build()`.
+- **Demolition sound:** every demolition or removal (removing a swim or aerator, a tree breaking the fence,
+  anything removable in future) plays the fence-break recording, `assets/audio/fence_break.mp3`, via `Sound.demolish()`.
+- **Every species is treated the same.** Screens lead with specimens and the biggest fish across all species.
+  Carp keep their varieties as extra detail. Each species has its own lake record, and a notable record opens
+  the full-screen record celebration, which pauses the game.
+- **Descriptive names.** Ross is an experienced coder but new to Godot. Use clear, descriptive variable and
+  function names (single letters only for loop counters), and briefly explain Godot-specific structure in comments.
+- **Graphics are sprites.** Map objects (fish, anglers, rod pods, swims, trees, cars, birds...) are Sprite2D /
+  AnimatedSprite2D nodes using PNG sprite sheets Ross can edit, not `_draw()` vectors. The first sheets are
+  rendered from the web game's drawings.
+
+## Layout
+- `sim/` the game rules, no nodes, drawing or sound (must run with `godot --headless`).
+  - `simulation.gd` (`Simulation`): time (`advance()`), dates, money (`pay()`), messages, swims, map.
+  - `rules/`: `FishRules`, `AnglerRules`, `LakeRules`, `ThreatRules`, `MapGenerator`.
+  - `state/`: plain data classes; `GameState` is one saved game.
+  - `data/game_defs.gd` (`GameDefs`): the fixed tables (species, packs, feed, weather, prices).
+  - `core/`: `SeededRandom` (the web game's mulberry32 `rng()`), `JsCompat` (JavaScript rounding, toFixed,
+    stable sort, hypot), `TextFormat` (money, lb/oz, fish names).
+- `autoload/`: `Game` (owns the Simulation, runs time each frame, emits `sim_event`) and `Sound`.
+- `scenes/`: screens. `sim_debug/` is a temporary text screen for watching the sim.
+- `tools/`: `balance_sim.gd` and the parity test.
+
+## Matching the web game exactly
+The sim is a line-for-line port and matches the web sim number for number. Keep it that way:
+- Use `SeededRandom` with the same seeds, and call it in the same order as the JS (watch argument and
+  object-literal evaluation order, and `&&`/`||` short circuits that skip a roll).
+- Use `JsCompat.round_half_up()` for `Math.round`, `JsCompat.round_to_places()` for `+x.toFixed(n)`,
+  `JsCompat.stable_sort()` for `Array.sort`, `JsCompat.hypot()` for `Math.hypot`. Never `Vector2` maths in
+  the sim (it's 32-bit). Watch integer division (`5 / 2` is 2 in GDScript).
+- Run the parity test after any sim change:
+  `GODOT=/path/to/godot tools/parity/run_parity.sh ../fishery-tycoon/index.html mixed 4 1`
+  (policies: tend, stock, mixed, tendAer, accept, neglect). It must print MATCH.
+- Balance: `godot --headless --script res://tools/balance_sim.gd -- tend 4 1` prints the same report as
+  `node tools/balance-sim.js index.html tend 4 1` in the web repo.
