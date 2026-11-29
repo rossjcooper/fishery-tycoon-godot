@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scenes/lake/lake_view.gd" id="2_lake"]
+[ext_resource type="Script" path="res://scenes/lake/lake_camera.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/sim_debug/sim_debug.tscn" id="4_debug"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="LakeView" type="Node2D" parent="."]
+script = ExtResource("2_lake")
+
+[node name="LakeCamera" type="Camera2D" parent="."]
+script = ExtResource("3_camera")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="SimDebug" parent="Hud" instance=ExtResource("4_debug")]
+visible = false
+
+[node name="TopBar" type="PanelContainer" parent="Hud"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+
+[node name="Rows" type="VBoxContainer" parent="Hud/TopBar"]
+layout_mode = 2
+
+[node name="LakeName" type="Label" parent="Hud/TopBar/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="Status" type="Label" parent="Hud/TopBar/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BottomBar" type="HBoxContainer" parent="Hud"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -56.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0

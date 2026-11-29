@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Fishery Tycoon"
-run/main_scene="res://scenes/sim_debug/sim_debug.tscn"
+run/main_scene="res://scenes/main/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

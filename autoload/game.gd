@@ -7,6 +7,7 @@ extends Node
 ## (Phase 3 turns this into the full GameLoop with saves and typed signals per event.)
 
 signal sim_event(event: Dictionary)
+signal game_started            ## A new game began: screens should rebuild from scratch.
 signal time_advanced
 signal speed_changed(new_speed: int)
 
@@ -39,4 +40,5 @@ func _process(delta: float) -> void:
 
 func new_game() -> void:
 	simulation.new_game()
+	game_started.emit()
 	time_advanced.emit()
