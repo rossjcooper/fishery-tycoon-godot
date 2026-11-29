@@ -1,0 +1,288 @@
+{
+	"image": "terrain.png",
+	"scale": 2,
+	"cell_width": 136,
+	"cell_height": 92,
+	"anchor_x": 68,
+	"anchor_y": 52,
+	"columns": 6,
+	"note": "Isometric tiles. grass_<look>_<shade 0-3>, gravel_<look>, path_<look>, water_depth_<0 shallow - 9 deep>. Anchor = tile centre at water level; land tiles are raised 8px (EL).",
+	"frames": {
+		"grass_normal_0": {
+			"x": 0,
+			"y": 0,
+			"w": 136,
+			"h": 92
+		},
+		"grass_normal_1": {
+			"x": 136,
+			"y": 0,
+			"w": 136,
+			"h": 92
+		},
+		"grass_normal_2": {
+			"x": 272,
+			"y": 0,
+			"w": 136,
+			"h": 92
+		},
+		"grass_normal_3": {
+			"x": 408,
+			"y": 0,
+			"w": 136,
+			"h": 92
+		},
+		"gravel_normal": {
+			"x": 544,
+			"y": 0,
+			"w": 136,
+			"h": 92
+		},
+		"path_normal": {
+			"x": 680,
+			"y": 0,
+			"w": 136,
+			"h": 92
+		},
+		"grass_dry_0": {
+			"x": 0,
+			"y": 92,
+			"w": 136,
+			"h": 92
+		},
+		"grass_dry_1": {
+			"x": 136,
+			"y": 92,
+			"w": 136,
+			"h": 92
+		},
+		"grass_dry_2": {
+			"x": 272,
+			"y": 92,
+			"w": 136,
+			"h": 92
+		},
+		"grass_dry_3": {
+			"x": 408,
+			"y": 92,
+			"w": 136,
+			"h": 92
+		},
+		"gravel_dry": {
+			"x": 544,
+			"y": 92,
+			"w": 136,
+			"h": 92
+		},
+		"path_dry": {
+			"x": 680,
+			"y": 92,
+			"w": 136,
+			"h": 92
+		},
+		"grass_fresh_0": {
+			"x": 0,
+			"y": 184,
+			"w": 136,
+			"h": 92
+		},
+		"grass_fresh_1": {
+			"x": 136,
+			"y": 184,
+			"w": 136,
+			"h": 92
+		},
+		"grass_fresh_2": {
+			"x": 272,
+			"y": 184,
+			"w": 136,
+			"h": 92
+		},
+		"grass_fresh_3": {
+			"x": 408,
+			"y": 184,
+			"w": 136,
+			"h": 92
+		},
+		"gravel_fresh": {
+			"x": 544,
+			"y": 184,
+			"w": 136,
+			"h": 92
+		},
+		"path_fresh": {
+			"x": 680,
+			"y": 184,
+			"w": 136,
+			"h": 92
+		},
+		"grass_autumn_leaves_0": {
+			"x": 0,
+			"y": 276,
+			"w": 136,
+			"h": 92
+		},
+		"grass_autumn_leaves_1": {
+			"x": 136,
+			"y": 276,
+			"w": 136,
+			"h": 92
+		},
+		"grass_autumn_leaves_2": {
+			"x": 272,
+			"y": 276,
+			"w": 136,
+			"h": 92
+		},
+		"grass_autumn_leaves_3": {
+			"x": 408,
+			"y": 276,
+			"w": 136,
+			"h": 92
+		},
+		"gravel_autumn_leaves": {
+			"x": 544,
+			"y": 276,
+			"w": 136,
+			"h": 92
+		},
+		"path_autumn_leaves": {
+			"x": 680,
+			"y": 276,
+			"w": 136,
+			"h": 92
+		},
+		"grass_frost_0": {
+			"x": 0,
+			"y": 368,
+			"w": 136,
+			"h": 92
+		},
+		"grass_frost_1": {
+			"x": 136,
+			"y": 368,
+			"w": 136,
+			"h": 92
+		},
+		"grass_frost_2": {
+			"x": 272,
+			"y": 368,
+			"w": 136,
+			"h": 92
+		},
+		"grass_frost_3": {
+			"x": 408,
+			"y": 368,
+			"w": 136,
+			"h": 92
+		},
+		"gravel_frost": {
+			"x": 544,
+			"y": 368,
+			"w": 136,
+			"h": 92
+		},
+		"path_frost": {
+			"x": 680,
+			"y": 368,
+			"w": 136,
+			"h": 92
+		},
+		"grass_snow_0": {
+			"x": 0,
+			"y": 460,
+			"w": 136,
+			"h": 92
+		},
+		"grass_snow_1": {
+			"x": 136,
+			"y": 460,
+			"w": 136,
+			"h": 92
+		},
+		"grass_snow_2": {
+			"x": 272,
+			"y": 460,
+			"w": 136,
+			"h": 92
+		},
+		"grass_snow_3": {
+			"x": 408,
+			"y": 460,
+			"w": 136,
+			"h": 92
+		},
+		"gravel_snow": {
+			"x": 544,
+			"y": 460,
+			"w": 136,
+			"h": 92
+		},
+		"path_snow": {
+			"x": 680,
+			"y": 460,
+			"w": 136,
+			"h": 92
+		},
+		"water_depth_0": {
+			"x": 0,
+			"y": 552,
+			"w": 136,
+			"h": 92
+		},
+		"water_depth_1": {
+			"x": 136,
+			"y": 552,
+			"w": 136,
+			"h": 92
+		},
+		"water_depth_2": {
+			"x": 272,
+			"y": 552,
+			"w": 136,
+			"h": 92
+		},
+		"water_depth_3": {
+			"x": 408,
+			"y": 552,
+			"w": 136,
+			"h": 92
+		},
+		"water_depth_4": {
+			"x": 544,
+			"y": 552,
+			"w": 136,
+			"h": 92
+		},
+		"water_depth_5": {
+			"x": 680,
+			"y": 552,
+			"w": 136,
+			"h": 92
+		},
+		"water_depth_6": {
+			"x": 0,
+			"y": 644,
+			"w": 136,
+			"h": 92
+		},
+		"water_depth_7": {
+			"x": 136,
+			"y": 644,
+			"w": 136,
+			"h": 92
+		},
+		"water_depth_8": {
+			"x": 272,
+			"y": 644,
+			"w": 136,
+			"h": 92
+		},
+		"water_depth_9": {
+			"x": 408,
+			"y": 644,
+			"w": 136,
+			"h": 92
+		}
+	}
+}

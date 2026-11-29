@@ -1,0 +1,332 @@
+{
+	"image": "bivvies.png",
+	"scale": 2,
+	"cell_width": 167,
+	"cell_height": 95,
+	"anchor_x": 81,
+	"anchor_y": 70,
+	"columns": 4,
+	"note": "Bivvies for anglers staying overnight, per swim direction. Drawn at the swim tile (same anchor as the swim) but depth-sorted at grid_offset from the swim tile. Night frames have the lit door; add a warm glow light in Godot.",
+	"frames": {
+		"bivvy_se_day": {
+			"x": 0,
+			"y": 0,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.53,
+				0.18
+			]
+		},
+		"bivvy_se_night": {
+			"x": 167,
+			"y": 0,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.53,
+				0.18
+			]
+		},
+		"bivvy_se_snow": {
+			"x": 334,
+			"y": 0,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.53,
+				0.18
+			]
+		},
+		"bivvy_se_snow_night": {
+			"x": 501,
+			"y": 0,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.53,
+				0.18
+			]
+		},
+		"bivvy_s_day": {
+			"x": 0,
+			"y": 95,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.5020458146424487,
+				-0.2474873734152916
+			]
+		},
+		"bivvy_s_night": {
+			"x": 167,
+			"y": 95,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.5020458146424487,
+				-0.2474873734152916
+			]
+		},
+		"bivvy_s_snow": {
+			"x": 334,
+			"y": 95,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.5020458146424487,
+				-0.2474873734152916
+			]
+		},
+		"bivvy_s_snow_night": {
+			"x": 501,
+			"y": 95,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.5020458146424487,
+				-0.2474873734152916
+			]
+		},
+		"bivvy_sw_day": {
+			"x": 0,
+			"y": 190,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.18,
+				-0.53
+			]
+		},
+		"bivvy_sw_night": {
+			"x": 167,
+			"y": 190,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.18,
+				-0.53
+			]
+		},
+		"bivvy_sw_snow": {
+			"x": 334,
+			"y": 190,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.18,
+				-0.53
+			]
+		},
+		"bivvy_sw_snow_night": {
+			"x": 501,
+			"y": 190,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.18,
+				-0.53
+			]
+		},
+		"bivvy_w_day": {
+			"x": 0,
+			"y": 285,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.2474873734152916,
+				-0.5020458146424487
+			]
+		},
+		"bivvy_w_night": {
+			"x": 167,
+			"y": 285,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.2474873734152916,
+				-0.5020458146424487
+			]
+		},
+		"bivvy_w_snow": {
+			"x": 334,
+			"y": 285,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.2474873734152916,
+				-0.5020458146424487
+			]
+		},
+		"bivvy_w_snow_night": {
+			"x": 501,
+			"y": 285,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.2474873734152916,
+				-0.5020458146424487
+			]
+		},
+		"bivvy_nw_day": {
+			"x": 0,
+			"y": 380,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.53,
+				-0.18
+			]
+		},
+		"bivvy_nw_night": {
+			"x": 167,
+			"y": 380,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.53,
+				-0.18
+			]
+		},
+		"bivvy_nw_snow": {
+			"x": 334,
+			"y": 380,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.53,
+				-0.18
+			]
+		},
+		"bivvy_nw_snow_night": {
+			"x": 501,
+			"y": 380,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.53,
+				-0.18
+			]
+		},
+		"bivvy_n_day": {
+			"x": 0,
+			"y": 475,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.5020458146424487,
+				0.2474873734152916
+			]
+		},
+		"bivvy_n_night": {
+			"x": 167,
+			"y": 475,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.5020458146424487,
+				0.2474873734152916
+			]
+		},
+		"bivvy_n_snow": {
+			"x": 334,
+			"y": 475,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.5020458146424487,
+				0.2474873734152916
+			]
+		},
+		"bivvy_n_snow_night": {
+			"x": 501,
+			"y": 475,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.5020458146424487,
+				0.2474873734152916
+			]
+		},
+		"bivvy_ne_day": {
+			"x": 0,
+			"y": 570,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.18,
+				0.53
+			]
+		},
+		"bivvy_ne_night": {
+			"x": 167,
+			"y": 570,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.18,
+				0.53
+			]
+		},
+		"bivvy_ne_snow": {
+			"x": 334,
+			"y": 570,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.18,
+				0.53
+			]
+		},
+		"bivvy_ne_snow_night": {
+			"x": 501,
+			"y": 570,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				0.18,
+				0.53
+			]
+		},
+		"bivvy_e_day": {
+			"x": 0,
+			"y": 665,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.2474873734152916,
+				0.5020458146424487
+			]
+		},
+		"bivvy_e_night": {
+			"x": 167,
+			"y": 665,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.2474873734152916,
+				0.5020458146424487
+			]
+		},
+		"bivvy_e_snow": {
+			"x": 334,
+			"y": 665,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.2474873734152916,
+				0.5020458146424487
+			]
+		},
+		"bivvy_e_snow_night": {
+			"x": 501,
+			"y": 665,
+			"w": 167,
+			"h": 95,
+			"grid_offset": [
+				-0.2474873734152916,
+				0.5020458146424487
+			]
+		}
+	}
+}

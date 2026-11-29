@@ -1,0 +1,198 @@
+{
+	"image": "wildlife_and_effects.png",
+	"scale": 2,
+	"cell_width": 67,
+	"cell_height": 99,
+	"anchor_x": 33,
+	"anchor_y": 65,
+	"columns": 9,
+	"note": "Ducks and swans facing right (flip for left): <bird>_swim, <bird>_fly_<wing 0-7> (rotate to heading, lift by height). carp_leap(_big) faces right (rotate along the arc). bubble_<happy|sad> pops up above an angler as they leave (anchor = bubble tail).",
+	"frames": {
+		"duck_drake_swim": {
+			"x": 0,
+			"y": 0,
+			"w": 67,
+			"h": 99
+		},
+		"duck_drake_fly_0": {
+			"x": 67,
+			"y": 0,
+			"w": 67,
+			"h": 99
+		},
+		"duck_drake_fly_1": {
+			"x": 134,
+			"y": 0,
+			"w": 67,
+			"h": 99
+		},
+		"duck_drake_fly_2": {
+			"x": 201,
+			"y": 0,
+			"w": 67,
+			"h": 99
+		},
+		"duck_drake_fly_3": {
+			"x": 268,
+			"y": 0,
+			"w": 67,
+			"h": 99
+		},
+		"duck_drake_fly_4": {
+			"x": 335,
+			"y": 0,
+			"w": 67,
+			"h": 99
+		},
+		"duck_drake_fly_5": {
+			"x": 402,
+			"y": 0,
+			"w": 67,
+			"h": 99
+		},
+		"duck_drake_fly_6": {
+			"x": 469,
+			"y": 0,
+			"w": 67,
+			"h": 99
+		},
+		"duck_drake_fly_7": {
+			"x": 536,
+			"y": 0,
+			"w": 67,
+			"h": 99
+		},
+		"duck_hen_swim": {
+			"x": 0,
+			"y": 99,
+			"w": 67,
+			"h": 99
+		},
+		"duck_hen_fly_0": {
+			"x": 67,
+			"y": 99,
+			"w": 67,
+			"h": 99
+		},
+		"duck_hen_fly_1": {
+			"x": 134,
+			"y": 99,
+			"w": 67,
+			"h": 99
+		},
+		"duck_hen_fly_2": {
+			"x": 201,
+			"y": 99,
+			"w": 67,
+			"h": 99
+		},
+		"duck_hen_fly_3": {
+			"x": 268,
+			"y": 99,
+			"w": 67,
+			"h": 99
+		},
+		"duck_hen_fly_4": {
+			"x": 335,
+			"y": 99,
+			"w": 67,
+			"h": 99
+		},
+		"duck_hen_fly_5": {
+			"x": 402,
+			"y": 99,
+			"w": 67,
+			"h": 99
+		},
+		"duck_hen_fly_6": {
+			"x": 469,
+			"y": 99,
+			"w": 67,
+			"h": 99
+		},
+		"duck_hen_fly_7": {
+			"x": 536,
+			"y": 99,
+			"w": 67,
+			"h": 99
+		},
+		"swan_swim": {
+			"x": 0,
+			"y": 198,
+			"w": 67,
+			"h": 99
+		},
+		"swan_fly_0": {
+			"x": 67,
+			"y": 198,
+			"w": 67,
+			"h": 99
+		},
+		"swan_fly_1": {
+			"x": 134,
+			"y": 198,
+			"w": 67,
+			"h": 99
+		},
+		"swan_fly_2": {
+			"x": 201,
+			"y": 198,
+			"w": 67,
+			"h": 99
+		},
+		"swan_fly_3": {
+			"x": 268,
+			"y": 198,
+			"w": 67,
+			"h": 99
+		},
+		"swan_fly_4": {
+			"x": 335,
+			"y": 198,
+			"w": 67,
+			"h": 99
+		},
+		"swan_fly_5": {
+			"x": 402,
+			"y": 198,
+			"w": 67,
+			"h": 99
+		},
+		"swan_fly_6": {
+			"x": 469,
+			"y": 198,
+			"w": 67,
+			"h": 99
+		},
+		"swan_fly_7": {
+			"x": 536,
+			"y": 198,
+			"w": 67,
+			"h": 99
+		},
+		"carp_leap": {
+			"x": 0,
+			"y": 297,
+			"w": 67,
+			"h": 99
+		},
+		"carp_leap_big": {
+			"x": 67,
+			"y": 297,
+			"w": 67,
+			"h": 99
+		},
+		"bubble_happy": {
+			"x": 134,
+			"y": 297,
+			"w": 67,
+			"h": 99
+		},
+		"bubble_sad": {
+			"x": 201,
+			"y": 297,
+			"w": 67,
+			"h": 99
+		}
+	}
+}

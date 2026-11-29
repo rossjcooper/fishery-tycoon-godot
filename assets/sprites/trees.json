@@ -1,0 +1,264 @@
+{
+	"image": "trees.png",
+	"scale": 2,
+	"cell_width": 134,
+	"cell_height": 152,
+	"anchor_x": 58,
+	"anchor_y": 134,
+	"columns": 8,
+	"note": "Trees at their middle size (scale 0.85-1.15 in Godot for variety), one row per type, one column per season look. Anchor = tile centre at water level.",
+	"frames": {
+		"oak_winter": {
+			"x": 0,
+			"y": 0,
+			"w": 134,
+			"h": 152
+		},
+		"oak_winter_snow": {
+			"x": 134,
+			"y": 0,
+			"w": 134,
+			"h": 152
+		},
+		"oak_spring_buds": {
+			"x": 268,
+			"y": 0,
+			"w": 134,
+			"h": 152
+		},
+		"oak_spring": {
+			"x": 402,
+			"y": 0,
+			"w": 134,
+			"h": 152
+		},
+		"oak_summer": {
+			"x": 536,
+			"y": 0,
+			"w": 134,
+			"h": 152
+		},
+		"oak_early_autumn": {
+			"x": 670,
+			"y": 0,
+			"w": 134,
+			"h": 152
+		},
+		"oak_autumn": {
+			"x": 804,
+			"y": 0,
+			"w": 134,
+			"h": 152
+		},
+		"oak_late_autumn": {
+			"x": 938,
+			"y": 0,
+			"w": 134,
+			"h": 152
+		},
+		"birch_winter": {
+			"x": 0,
+			"y": 152,
+			"w": 134,
+			"h": 152
+		},
+		"birch_winter_snow": {
+			"x": 134,
+			"y": 152,
+			"w": 134,
+			"h": 152
+		},
+		"birch_spring_buds": {
+			"x": 268,
+			"y": 152,
+			"w": 134,
+			"h": 152
+		},
+		"birch_spring": {
+			"x": 402,
+			"y": 152,
+			"w": 134,
+			"h": 152
+		},
+		"birch_summer": {
+			"x": 536,
+			"y": 152,
+			"w": 134,
+			"h": 152
+		},
+		"birch_early_autumn": {
+			"x": 670,
+			"y": 152,
+			"w": 134,
+			"h": 152
+		},
+		"birch_autumn": {
+			"x": 804,
+			"y": 152,
+			"w": 134,
+			"h": 152
+		},
+		"birch_late_autumn": {
+			"x": 938,
+			"y": 152,
+			"w": 134,
+			"h": 152
+		},
+		"willow_winter": {
+			"x": 0,
+			"y": 304,
+			"w": 134,
+			"h": 152
+		},
+		"willow_winter_snow": {
+			"x": 134,
+			"y": 304,
+			"w": 134,
+			"h": 152
+		},
+		"willow_spring_buds": {
+			"x": 268,
+			"y": 304,
+			"w": 134,
+			"h": 152
+		},
+		"willow_spring": {
+			"x": 402,
+			"y": 304,
+			"w": 134,
+			"h": 152
+		},
+		"willow_summer": {
+			"x": 536,
+			"y": 304,
+			"w": 134,
+			"h": 152
+		},
+		"willow_early_autumn": {
+			"x": 670,
+			"y": 304,
+			"w": 134,
+			"h": 152
+		},
+		"willow_autumn": {
+			"x": 804,
+			"y": 304,
+			"w": 134,
+			"h": 152
+		},
+		"willow_late_autumn": {
+			"x": 938,
+			"y": 304,
+			"w": 134,
+			"h": 152
+		},
+		"pine_winter": {
+			"x": 0,
+			"y": 456,
+			"w": 134,
+			"h": 152
+		},
+		"pine_winter_snow": {
+			"x": 134,
+			"y": 456,
+			"w": 134,
+			"h": 152
+		},
+		"pine_spring_buds": {
+			"x": 268,
+			"y": 456,
+			"w": 134,
+			"h": 152
+		},
+		"pine_spring": {
+			"x": 402,
+			"y": 456,
+			"w": 134,
+			"h": 152
+		},
+		"pine_summer": {
+			"x": 536,
+			"y": 456,
+			"w": 134,
+			"h": 152
+		},
+		"pine_early_autumn": {
+			"x": 670,
+			"y": 456,
+			"w": 134,
+			"h": 152
+		},
+		"pine_autumn": {
+			"x": 804,
+			"y": 456,
+			"w": 134,
+			"h": 152
+		},
+		"pine_late_autumn": {
+			"x": 938,
+			"y": 456,
+			"w": 134,
+			"h": 152
+		},
+		"bush_winter": {
+			"x": 0,
+			"y": 608,
+			"w": 134,
+			"h": 152
+		},
+		"bush_winter_snow": {
+			"x": 134,
+			"y": 608,
+			"w": 134,
+			"h": 152
+		},
+		"bush_spring_buds": {
+			"x": 268,
+			"y": 608,
+			"w": 134,
+			"h": 152
+		},
+		"bush_spring": {
+			"x": 402,
+			"y": 608,
+			"w": 134,
+			"h": 152
+		},
+		"bush_summer": {
+			"x": 536,
+			"y": 608,
+			"w": 134,
+			"h": 152
+		},
+		"bush_early_autumn": {
+			"x": 670,
+			"y": 608,
+			"w": 134,
+			"h": 152
+		},
+		"bush_autumn": {
+			"x": 804,
+			"y": 608,
+			"w": 134,
+			"h": 152
+		},
+		"bush_late_autumn": {
+			"x": 938,
+			"y": 608,
+			"w": 134,
+			"h": 152
+		},
+		"hut": {
+			"x": 0,
+			"y": 760,
+			"w": 134,
+			"h": 152
+		},
+		"hut_snow": {
+			"x": 134,
+			"y": 760,
+			"w": 134,
+			"h": 152
+		}
+	}
+}

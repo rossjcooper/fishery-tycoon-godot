@@ -1,0 +1,390 @@
+{
+	"image": "fish_shadows.png",
+	"scale": 2,
+	"cell_width": 165,
+	"cell_height": 112,
+	"anchor_x": 97,
+	"anchor_y": 56,
+	"columns": 9,
+	"note": "Top-down fish shadows, one row per species, 9 tail positions (0 and 8 fully swung, 4 straight). Drawn flat: 64px = 1 tile, fish 1 tile long facing right. In Godot, scale to the fish length, rotate to its heading, then apply the isometric transform (x axis (32,16), y axis (-32,16) per tile) and fade with depth.",
+	"frames": {
+		"shadow_carp_0": {
+			"x": 0,
+			"y": 0,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_carp_1": {
+			"x": 165,
+			"y": 0,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_carp_2": {
+			"x": 330,
+			"y": 0,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_carp_3": {
+			"x": 495,
+			"y": 0,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_carp_4": {
+			"x": 660,
+			"y": 0,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_carp_5": {
+			"x": 825,
+			"y": 0,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_carp_6": {
+			"x": 990,
+			"y": 0,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_carp_7": {
+			"x": 1155,
+			"y": 0,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_carp_8": {
+			"x": 1320,
+			"y": 0,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_roach_0": {
+			"x": 0,
+			"y": 112,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_roach_1": {
+			"x": 165,
+			"y": 112,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_roach_2": {
+			"x": 330,
+			"y": 112,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_roach_3": {
+			"x": 495,
+			"y": 112,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_roach_4": {
+			"x": 660,
+			"y": 112,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_roach_5": {
+			"x": 825,
+			"y": 112,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_roach_6": {
+			"x": 990,
+			"y": 112,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_roach_7": {
+			"x": 1155,
+			"y": 112,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_roach_8": {
+			"x": 1320,
+			"y": 112,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_rudd_0": {
+			"x": 0,
+			"y": 224,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_rudd_1": {
+			"x": 165,
+			"y": 224,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_rudd_2": {
+			"x": 330,
+			"y": 224,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_rudd_3": {
+			"x": 495,
+			"y": 224,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_rudd_4": {
+			"x": 660,
+			"y": 224,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_rudd_5": {
+			"x": 825,
+			"y": 224,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_rudd_6": {
+			"x": 990,
+			"y": 224,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_rudd_7": {
+			"x": 1155,
+			"y": 224,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_rudd_8": {
+			"x": 1320,
+			"y": 224,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_bream_0": {
+			"x": 0,
+			"y": 336,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_bream_1": {
+			"x": 165,
+			"y": 336,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_bream_2": {
+			"x": 330,
+			"y": 336,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_bream_3": {
+			"x": 495,
+			"y": 336,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_bream_4": {
+			"x": 660,
+			"y": 336,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_bream_5": {
+			"x": 825,
+			"y": 336,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_bream_6": {
+			"x": 990,
+			"y": 336,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_bream_7": {
+			"x": 1155,
+			"y": 336,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_bream_8": {
+			"x": 1320,
+			"y": 336,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_perch_0": {
+			"x": 0,
+			"y": 448,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_perch_1": {
+			"x": 165,
+			"y": 448,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_perch_2": {
+			"x": 330,
+			"y": 448,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_perch_3": {
+			"x": 495,
+			"y": 448,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_perch_4": {
+			"x": 660,
+			"y": 448,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_perch_5": {
+			"x": 825,
+			"y": 448,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_perch_6": {
+			"x": 990,
+			"y": 448,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_perch_7": {
+			"x": 1155,
+			"y": 448,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_perch_8": {
+			"x": 1320,
+			"y": 448,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_pike_0": {
+			"x": 0,
+			"y": 560,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_pike_1": {
+			"x": 165,
+			"y": 560,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_pike_2": {
+			"x": 330,
+			"y": 560,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_pike_3": {
+			"x": 495,
+			"y": 560,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_pike_4": {
+			"x": 660,
+			"y": 560,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_pike_5": {
+			"x": 825,
+			"y": 560,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_pike_6": {
+			"x": 990,
+			"y": 560,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_pike_7": {
+			"x": 1155,
+			"y": 560,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_pike_8": {
+			"x": 1320,
+			"y": 560,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_barbel_0": {
+			"x": 0,
+			"y": 672,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_barbel_1": {
+			"x": 165,
+			"y": 672,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_barbel_2": {
+			"x": 330,
+			"y": 672,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_barbel_3": {
+			"x": 495,
+			"y": 672,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_barbel_4": {
+			"x": 660,
+			"y": 672,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_barbel_5": {
+			"x": 825,
+			"y": 672,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_barbel_6": {
+			"x": 990,
+			"y": 672,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_barbel_7": {
+			"x": 1155,
+			"y": 672,
+			"w": 165,
+			"h": 112
+		},
+		"shadow_barbel_8": {
+			"x": 1320,
+			"y": 672,
+			"w": 165,
+			"h": 112
+		}
+	}
+}

@@ -1,0 +1,204 @@
+{
+	"image": "cars.png",
+	"scale": 2,
+	"cell_width": 100,
+	"cell_height": 85,
+	"anchor_x": 50,
+	"anchor_y": 74,
+	"columns": 8,
+	"note": "Anglers' vehicles: <van|pickup|estate|hatch>_<colour>_<front|back> (which end faces the camera). Anchor = parking spot centre at water level.",
+	"frames": {
+		"van_red_back": {
+			"x": 0,
+			"y": 0,
+			"w": 100,
+			"h": 85
+		},
+		"van_red_front": {
+			"x": 100,
+			"y": 0,
+			"w": 100,
+			"h": 85
+		},
+		"van_blue_back": {
+			"x": 200,
+			"y": 0,
+			"w": 100,
+			"h": 85
+		},
+		"van_blue_front": {
+			"x": 300,
+			"y": 0,
+			"w": 100,
+			"h": 85
+		},
+		"van_white_back": {
+			"x": 400,
+			"y": 0,
+			"w": 100,
+			"h": 85
+		},
+		"van_white_front": {
+			"x": 500,
+			"y": 0,
+			"w": 100,
+			"h": 85
+		},
+		"van_black_back": {
+			"x": 600,
+			"y": 0,
+			"w": 100,
+			"h": 85
+		},
+		"van_black_front": {
+			"x": 700,
+			"y": 0,
+			"w": 100,
+			"h": 85
+		},
+		"pickup_red_back": {
+			"x": 0,
+			"y": 85,
+			"w": 100,
+			"h": 85
+		},
+		"pickup_red_front": {
+			"x": 100,
+			"y": 85,
+			"w": 100,
+			"h": 85
+		},
+		"pickup_blue_back": {
+			"x": 200,
+			"y": 85,
+			"w": 100,
+			"h": 85
+		},
+		"pickup_blue_front": {
+			"x": 300,
+			"y": 85,
+			"w": 100,
+			"h": 85
+		},
+		"pickup_white_back": {
+			"x": 400,
+			"y": 85,
+			"w": 100,
+			"h": 85
+		},
+		"pickup_white_front": {
+			"x": 500,
+			"y": 85,
+			"w": 100,
+			"h": 85
+		},
+		"pickup_black_back": {
+			"x": 600,
+			"y": 85,
+			"w": 100,
+			"h": 85
+		},
+		"pickup_black_front": {
+			"x": 700,
+			"y": 85,
+			"w": 100,
+			"h": 85
+		},
+		"estate_red_back": {
+			"x": 0,
+			"y": 170,
+			"w": 100,
+			"h": 85
+		},
+		"estate_red_front": {
+			"x": 100,
+			"y": 170,
+			"w": 100,
+			"h": 85
+		},
+		"estate_blue_back": {
+			"x": 200,
+			"y": 170,
+			"w": 100,
+			"h": 85
+		},
+		"estate_blue_front": {
+			"x": 300,
+			"y": 170,
+			"w": 100,
+			"h": 85
+		},
+		"estate_white_back": {
+			"x": 400,
+			"y": 170,
+			"w": 100,
+			"h": 85
+		},
+		"estate_white_front": {
+			"x": 500,
+			"y": 170,
+			"w": 100,
+			"h": 85
+		},
+		"estate_black_back": {
+			"x": 600,
+			"y": 170,
+			"w": 100,
+			"h": 85
+		},
+		"estate_black_front": {
+			"x": 700,
+			"y": 170,
+			"w": 100,
+			"h": 85
+		},
+		"hatch_red_back": {
+			"x": 0,
+			"y": 255,
+			"w": 100,
+			"h": 85
+		},
+		"hatch_red_front": {
+			"x": 100,
+			"y": 255,
+			"w": 100,
+			"h": 85
+		},
+		"hatch_blue_back": {
+			"x": 200,
+			"y": 255,
+			"w": 100,
+			"h": 85
+		},
+		"hatch_blue_front": {
+			"x": 300,
+			"y": 255,
+			"w": 100,
+			"h": 85
+		},
+		"hatch_white_back": {
+			"x": 400,
+			"y": 255,
+			"w": 100,
+			"h": 85
+		},
+		"hatch_white_front": {
+			"x": 500,
+			"y": 255,
+			"w": 100,
+			"h": 85
+		},
+		"hatch_black_back": {
+			"x": 600,
+			"y": 255,
+			"w": 100,
+			"h": 85
+		},
+		"hatch_black_front": {
+			"x": 700,
+			"y": 255,
+			"w": 100,
+			"h": 85
+		}
+	}
+}
