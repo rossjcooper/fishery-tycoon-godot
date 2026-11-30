@@ -1,0 +1,117 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/settings/settings_menu.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/settings/debug_pane.tscn" id="2_debug"]
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Centre" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Centre"]
+layout_mode = 2
+custom_minimum_size = Vector2(350, 0)
+theme_type_variation = &"CardPanel"
+
+[node name="Panes" type="VBoxContainer" parent="Centre/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MainPane" type="VBoxContainer" parent="Centre/Card/Panes"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Centre/Card/Panes/MainPane"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+theme_override_font_sizes/font_size = 26
+text = "Settings"
+
+[node name="Explanation" type="Label" parent="Centre/Card/Panes/MainPane"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 14
+custom_minimum_size = Vector2(310, 0)
+text = "Your progress saves automatically on this device."
+autowrap_mode = 3
+
+[node name="DebugButton" type="Button" parent="Centre/Card/Panes/MainPane"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "Debug  ›"
+alignment = 0
+
+[node name="NewGameButton" type="Button" parent="Centre/Card/Panes/MainPane"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_type_variation = &"DangerButton"
+text = "New game  ›"
+alignment = 0
+
+[node name="DebugPane" parent="Centre/Card/Panes" instance=ExtResource("2_debug")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ConfirmPane" type="VBoxContainer" parent="Centre/Card/Panes"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Centre/Card/Panes/ConfirmPane"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Start a new game?"
+
+[node name="ConfirmText" type="Label" parent="Centre/Card/Panes/ConfirmPane"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 14
+custom_minimum_size = Vector2(310, 0)
+autowrap_mode = 3
+
+[node name="ConfirmButton" type="Button" parent="Centre/Card/Panes/ConfirmPane"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_type_variation = &"DangerButton"
+text = "Yes, start a new game"
+
+[node name="KeepButton" type="Button" parent="Centre/Card/Panes/ConfirmPane"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "Keep my saved game"
+
+[node name="CloseButton" type="Button" parent="Centre/Card/Panes"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "Close"

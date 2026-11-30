@@ -91,6 +91,12 @@ func new_game() -> void:
 	time_advanced.emit()
 
 
+## What starting again would lose, for the confirmations that ask first.
+func new_game_warning() -> String:
+	var today := simulation.date()
+	return "Your saved game at %s (%s, Year %d, %s) will be lost. This can't be undone." % [simulation.lake_name(), today.season_name, today.year, TextFormat.money(simulation.state.money)]
+
+
 # --- Menu pause --------------------------------------------------------------------------
 
 ## A menu opened: stops time if "Pause while menus are open" is on. The title and record

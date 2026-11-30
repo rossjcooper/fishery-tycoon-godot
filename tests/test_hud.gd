@@ -159,6 +159,7 @@ func _test_screen_buttons() -> void:
 	for button: Button in bar.screen_buttons.get_children():
 		button.pressed.emit()
 	_check("screen buttons", requested == (["Build", "Stock", "Records", "Business", "Lake", "Settings"] as Array[String]), str(requested))
+	_main.get_node("Hud/SettingsMenu").close()   # the only one that opens something yet
 
 
 func _test_rename() -> void:

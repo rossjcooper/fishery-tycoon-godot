@@ -1,0 +1,262 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/settings/debug_pane.gd" id="1_script"]
+
+[sub_resource type="ButtonGroup" id="seasons"]
+
+[node name="DebugPane" type="VBoxContainer"]
+theme_override_constants/separation = 10
+script = ExtResource("1_script")
+
+[node name="BackButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"BackButton"
+text = "‹ Settings"
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Debug"
+
+[node name="Explanation" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 14
+custom_minimum_size = Vector2(310, 0)
+text = "For testing. Events happen as soon as you close this menu and time is running."
+autowrap_mode = 3
+
+[node name="EventsTile" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"TilePanel"
+
+[node name="Rows" type="VBoxContainer" parent="EventsTile"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="EventsTile/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Events"
+
+[node name="EventButtons" type="GridContainer" parent="EventsTile/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="OtterPrints" type="Button" parent="EventsTile/Rows/EventButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+theme_type_variation = &"TileButton"
+text = "Otter prints"
+metadata/event_kind = "otter_signs"
+
+[node name="OtterGetsIn" type="Button" parent="EventsTile/Rows/EventButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+theme_type_variation = &"TileButton"
+text = "Otter gets in"
+metadata/event_kind = "otter_in"
+
+[node name="OtterKill" type="Button" parent="EventsTile/Rows/EventButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+theme_type_variation = &"TileButton"
+text = "Otter kills a fish"
+metadata/event_kind = "otter_kill"
+
+[node name="Raid" type="Button" parent="EventsTile/Rows/EventButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+theme_type_variation = &"TileButton"
+text = "Poacher raid"
+metadata/event_kind = "raid"
+
+[node name="TipOff" type="Button" parent="EventsTile/Rows/EventButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+theme_type_variation = &"TileButton"
+text = "Poacher tip-off"
+metadata/event_kind = "tip_off"
+
+[node name="Tree" type="Button" parent="EventsTile/Rows/EventButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+theme_type_variation = &"TileButton"
+text = "Tree on fence"
+metadata/event_kind = "tree"
+
+[node name="MoneyTile" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"TilePanel"
+
+[node name="Rows" type="VBoxContainer" parent="MoneyTile"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="MoneyTile/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Money"
+
+[node name="Row" type="HBoxContainer" parent="MoneyTile/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MoneyEdit" type="LineEdit" parent="MoneyTile/Rows/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+accessibility_name = "Money"
+max_length = 10
+virtual_keyboard_type = 2
+select_all_on_focus = true
+
+[node name="SetMoneyButton" type="Button" parent="MoneyTile/Rows/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(64, 44)
+theme_type_variation = &"TileButton"
+text = "Set"
+
+[node name="DateTile" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"TilePanel"
+
+[node name="Rows" type="VBoxContainer" parent="DateTile"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="DateTile/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Date and time"
+
+[node name="SeasonButtons" type="HBoxContainer" parent="DateTile/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Spring" type="Button" parent="DateTile/Rows/SeasonButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+theme_type_variation = &"TileButton"
+toggle_mode = true
+button_group = SubResource("seasons")
+text = "Spring"
+
+[node name="Summer" type="Button" parent="DateTile/Rows/SeasonButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+theme_type_variation = &"TileButton"
+toggle_mode = true
+button_group = SubResource("seasons")
+text = "Summer"
+
+[node name="Autumn" type="Button" parent="DateTile/Rows/SeasonButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+theme_type_variation = &"TileButton"
+toggle_mode = true
+button_group = SubResource("seasons")
+text = "Autumn"
+
+[node name="Winter" type="Button" parent="DateTile/Rows/SeasonButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+theme_type_variation = &"TileButton"
+toggle_mode = true
+button_group = SubResource("seasons")
+text = "Winter"
+
+[node name="Numbers" type="HBoxContainer" parent="DateTile/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="YearEditColumn" type="VBoxContainer" parent="DateTile/Rows/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="DateTile/Rows/Numbers/YearEditColumn"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Year"
+
+[node name="YearEdit" type="LineEdit" parent="DateTile/Rows/Numbers/YearEditColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+accessibility_name = "Year"
+max_length = 3
+virtual_keyboard_type = 2
+select_all_on_focus = true
+
+[node name="DayEditColumn" type="VBoxContainer" parent="DateTile/Rows/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="DateTile/Rows/Numbers/DayEditColumn"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Day"
+
+[node name="DayEdit" type="LineEdit" parent="DateTile/Rows/Numbers/DayEditColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+accessibility_name = "Day"
+max_length = 2
+virtual_keyboard_type = 2
+select_all_on_focus = true
+
+[node name="HourEditColumn" type="VBoxContainer" parent="DateTile/Rows/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="DateTile/Rows/Numbers/HourEditColumn"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Hour"
+
+[node name="HourEdit" type="LineEdit" parent="DateTile/Rows/Numbers/HourEditColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+accessibility_name = "Hour"
+max_length = 2
+virtual_keyboard_type = 2
+select_all_on_focus = true
+
+[node name="SetDateButton" type="Button" parent="DateTile/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_type_variation = &"TileButton"
+text = "Set date and time"
+
+[node name="HideButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "Hide the debug menu"

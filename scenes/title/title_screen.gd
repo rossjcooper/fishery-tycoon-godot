@@ -96,9 +96,7 @@ func _show_confirmation(is_asking: bool) -> void:
 	main_buttons.visible = not is_asking
 	confirm_card.visible = is_asking
 	if is_asking:
-		var simulation := Game.simulation
-		var today := simulation.date()
-		confirm_text.text = "Your saved game at %s (%s, Year %d, %s) will be lost. This can't be undone." % [simulation.lake_name(), today.season_name, today.year, TextFormat.money(simulation.state.money)]
+		confirm_text.text = Game.new_game_warning()
 
 
 func _start_new_game() -> void:

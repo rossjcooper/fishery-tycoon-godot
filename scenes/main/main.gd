@@ -8,6 +8,7 @@ extends Node2D
 @onready var title_screen: TitleScreen = $Hud/TitleScreen
 @onready var toast: Toast = $Hud/Toast
 @onready var rename_lake_dialog: RenameLakeDialog = $Hud/RenameLakeDialog
+@onready var settings_menu: SettingsMenu = $Hud/SettingsMenu
 @onready var sim_debug: Control = $Hud/SimDebug
 @onready var sim_debug_button: Button = $Hud/SimDebugButton
 
@@ -19,17 +20,29 @@ func _ready() -> void:
 	bottom_bar.screen_requested.connect(_open_screen)
 	rename_lake_dialog.lake_renamed.connect(func(new_name: String) -> void: toast.show_message("Renamed to %s" % new_name))
 	rename_lake_dialog.rename_refused.connect(toast.show_message)
+	settings_menu.message.connect(toast.show_message)
 	# The text screen from Phase 1 is still the only way to build and take bookings. It goes
-	# when the debug menu and the real screens arrive.
+	# when the real screens arrive, and only shows when the debug menu is on.
 	sim_debug_button.toggled.connect(func(is_open: bool) -> void: sim_debug.visible = is_open)
+	Settings.changed.connect(_show_sim_debug_button)
+	_show_sim_debug_button()
 	header.resized.connect(_fit_between_bars)
 	bottom_bar.resized.connect(_fit_between_bars)
 	_fit_between_bars()
 
 
-## The screens themselves are built in Phases 5 and 6.
+## The other screens are built in Phases 5 and 6.
 func _open_screen(screen_name: String) -> void:
+	if screen_name == "Settings":
+		settings_menu.open()
+		return
 	toast.show_message("The %s screen isn't built yet" % screen_name)
+
+
+func _show_sim_debug_button() -> void:
+	sim_debug_button.visible = Settings.is_debug_menu_on()
+	if not sim_debug_button.visible:
+		sim_debug_button.button_pressed = false   # closes the screen too
 
 
 func _fit_between_bars() -> void:

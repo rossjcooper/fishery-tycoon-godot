@@ -32,10 +32,12 @@ The conversion plan is the doc "Fishery Tycoon: Godot conversion guide" (10 phas
 - `autoload/`: `Game` (owns the Simulation, runs time each frame, menu pause, loads and autosaves), `Events` (a typed
   signal for each sim event), `Settings` (`user://settings.cfg`) and `Sound`.
 - `scenes/`: screens. `main/` joins the pieces up; `hud/` the header and bottom bar; `ui/` shared pieces (toast,
-  rename pop-up); `lake/` the map; `title/` the title screen. `sim_debug/` is a temporary text screen for watching the sim.
+  rename pop-up); `lake/` the map; `title/` the title screen;
+  `settings/` the cog menu and the hidden debug menu. `sim_debug/` is a temporary text screen for watching the sim.
 - `tools/`: `balance_sim.gd`, the parity test and `save_fixtures/` (makes the old saves in `tests/saves/`).
 - `assets/ui/`: `game_theme.tres` (the one Theme every screen uses) and the SVG icons, drawn white and tinted by the theme.
-- `tests/`: `test_saves.gd`, `test_game_loop.gd`, `test_hud.gd` and `test_title.gd`.
+- `tests/`: `test_saves.gd`, `test_game_loop.gd`, `test_hud.gd`, `test_title.gd` and
+  `test_settings_menu.gd`.
 
 ## Game loop
 - A new sim event type needs a signal in `Events` and a line in `emit_event()`; `test_game_loop.gd` fails without it.
@@ -46,7 +48,8 @@ The conversion plan is the doc "Fishery Tycoon: Godot conversion guide" (10 phas
 ## HUD and screens
 - Style controls with a type variation in `game_theme.tres` (`PrimaryButton`, `CardPanel`...), not per-node styles.
 - New SVG icons import as `SVG` / `DPITexture` (copy another icon's importer), so they stay sharp on phones.
-- Run `godot --headless --script res://tests/test_hud.gd` (and `test_title.gd`) after changes to the HUD or title screen.
+- Run `godot --headless --script res://tests/test_hud.gd` (and `test_title.gd`, `test_settings_menu.gd`) after changes to those screens.
+- A new debug event needs a button in `debug_pane.tscn` with `event_kind` metadata, and a line in `test_settings_menu.gd`.
 - Tests must set `Game.save_path` (and `Settings.path`) to test files: closing the title screen turns autosave on.
 
 ## Saves

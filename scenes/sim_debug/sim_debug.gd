@@ -34,9 +34,6 @@ func _ready() -> void:
 	_add_action("Chase poacher", _on_chase_pressed)
 	_add_action("Feeding: next level", _on_feed_pressed)
 	_add_action("Repair the fence", _on_repair_fence_pressed)
-	_add_action("New game", func() -> void:
-		Game.new_game()
-		_log("New game started."))
 	_connect_events()
 	Game.time_advanced.connect(_refresh)
 	Game.speed_changed.connect(func(_speed: int) -> void: _refresh())

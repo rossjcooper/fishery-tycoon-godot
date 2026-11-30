@@ -36,6 +36,18 @@ var music_volume := DEFAULT_MUSIC_VOLUME:
 		music_volume = limited
 		_on_setting_changed()
 
+## The hidden debug menu has been unlocked, by tapping the Settings title seven times.
+var is_debug_menu_unlocked := false:
+	set(value):
+		if value == is_debug_menu_unlocked:
+			return
+		is_debug_menu_unlocked = value
+		_on_setting_changed()
+
+## Run from the editor or exported with debug, where the debug menu is always on.
+## Not saved; a variable only so tests can pretend.
+var is_debug_build := OS.is_debug_build()
+
 var _is_loading := false
 
 
@@ -53,6 +65,7 @@ func load_settings() -> void:
 	pause_while_menus_open = bool(file.get_value("game", "pause_while_menus_open", true))
 	is_music_on = bool(file.get_value("sound", "music_on", true))
 	music_volume = float(file.get_value("sound", "music_volume", DEFAULT_MUSIC_VOLUME))
+	is_debug_menu_unlocked = bool(file.get_value("debug", "menu_unlocked", false))
 	_is_loading = false
 	changed.emit()
 
@@ -62,9 +75,14 @@ func save_settings() -> void:
 	file.set_value("game", "pause_while_menus_open", pause_while_menus_open)
 	file.set_value("sound", "music_on", is_music_on)
 	file.set_value("sound", "music_volume", music_volume)
+	file.set_value("debug", "menu_unlocked", is_debug_menu_unlocked)
 	var error := file.save(path)
 	if error != OK:
 		push_warning("Couldn't save the settings: %s" % error_string(error))
+
+
+func is_debug_menu_on() -> bool:
+	return is_debug_build or is_debug_menu_unlocked
 
 
 func _on_setting_changed() -> void:

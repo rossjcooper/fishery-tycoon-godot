@@ -203,6 +203,28 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
+[sub_resource type="StyleBoxFlat" id="tile"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.165, 0.267, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="tile_button"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 0.28)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [resource]
 default_font_size = 15
 Button/colors/font_color = Color(0.953, 0.969, 0.945, 1)
@@ -339,3 +361,15 @@ TitlePrimaryButton/styles/normal = SubResource("title_primary")
 TitlePrimaryButton/styles/hover = SubResource("title_primary")
 TitlePrimaryButton/styles/pressed = SubResource("title_primary")
 TitlePrimaryButton/styles/hover_pressed = SubResource("title_primary")
+TileButton/base_type = &"Button"
+TileButton/font_sizes/font_size = 13
+TileButton/styles/normal = SubResource("tile_button")
+TileButton/styles/hover = SubResource("tile_button")
+TilePanel/base_type = &"PanelContainer"
+TilePanel/styles/panel = SubResource("tile")
+BackButton/base_type = &"Button"
+BackButton/colors/font_color = Color(0.722, 0.796, 0.741, 1)
+BackButton/styles/normal = SubResource("nothing")
+BackButton/styles/hover = SubResource("nothing")
+BackButton/styles/pressed = SubResource("nothing")
+BackButton/styles/hover_pressed = SubResource("nothing")
