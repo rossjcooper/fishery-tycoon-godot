@@ -5,10 +5,13 @@ extends Node2D
 ## (Game.simulation); it never changes it.
 ##
 ## Layers (children, drawn in this order):
-##   Terrain      water tiles and reeds, then land tiles, back to front
+##   Water        water tiles
+##   Ripples      rings on the water (LakeRipples)
+##   Terrain      reeds, then land tiles, back to front
 ##   Aerators     sit on the water, above the land tiles like in the web game
 ##   Objects      trees, hut, fence, cars, swims, bivvies. y_sort_enabled makes Godot
 ##                draw them in order of their y position, which gives the right overlap.
+##   PopUps       messages that float up from swims (LakePopUps)
 ##
 ## Static things (tiles, trees) only change texture when the season or snow changes.
 ## Dynamic things (swims, anglers, cars, fence) are rebuilt when anything about them
@@ -22,6 +25,11 @@ const ANGLER_LOOK_HUES: Array[int] = [8, 210, 120, 35, 275, 180]
 const CAR_PARKING_SPOTS: Array[Vector2] = [Vector2(0.2, 22.5), Vector2(1.3, 22.5), Vector2(2.4, 22.5), Vector2(3.5, 22.5), Vector2(0.2, 24.2), Vector2(1.3, 24.2), Vector2(2.4, 24.2), Vector2(3.5, 24.2), Vector2(0.2, 25.8), Vector2(1.3, 25.8), Vector2(2.4, 25.8), Vector2(3.5, 25.8)]
 const CAR_KINDS: Array[String] = ["van", "pickup", "estate", "hatch"]
 const CAR_COLOURS: Array[String] = ["red", "blue", "white", "black"]
+const BITE_MILLISECONDS := 4500
+const BITE_FLASH_MILLISECONDS := 110
+const BITE_LIGHT_COLOURS: Array[Color] = [Color("#e8432e"), Color("#3aa0ff")]   ## one per rod
+const BITE_GLOW_RADIUS := 3.2
+const GLOW_SPRITE_RADIUS := 26.0          ## of the effects sheet's glow, in game pixels
 
 var terrain_sheet := SpriteSheet.load_sheet("terrain")
 var tree_sheet := SpriteSheet.load_sheet("trees")
@@ -29,27 +37,41 @@ var swim_sheet := SpriteSheet.load_sheet("swims_and_anglers")
 var bivvy_sheet := SpriteSheet.load_sheet("bivvies")
 var car_sheet := SpriteSheet.load_sheet("cars")
 var object_sheet := SpriteSheet.load_sheet("lake_objects")
+var effects_sheet := SpriteSheet.load_sheet("effects")
 
+var water_layer := Node2D.new()
+var ripples := LakeRipples.new()
 var terrain_layer := Node2D.new()
 var aerator_layer := Node2D.new()
 var object_layer := Node2D.new()
+var pop_ups := LakePopUps.new()
 var dynamic_objects: Array[Node] = []
+
+## Where bivvies are lit tonight, in world pixels. LakeLight puts a glow on each.
+var bivvy_glow_positions: Array[Vector2] = []
+signal bivvy_glows_changed
 
 var _land_tile_sprites: Dictionary = {}   ## MapTile -> Sprite2D
 var _tree_sprites: Dictionary = {}        ## MapTile -> Sprite2D
 var _hut_sprite: Sprite2D
+var _bite_lights: Dictionary = {}         ## angler id -> the light nodes of their two rods
+var _bites: Dictionary = {}               ## angler id -> {"started": milliseconds, "rod": 0 or 1}
 var _static_look_key := ""
 var _dynamic_key := ""
 
 
 func _ready() -> void:
+	water_layer.name = "Water"
+	ripples.name = "Ripples"
 	terrain_layer.name = "Terrain"
 	aerator_layer.name = "Aerators"
 	object_layer.name = "Objects"
 	object_layer.y_sort_enabled = true
-	add_child(terrain_layer)
-	add_child(aerator_layer)
-	add_child(object_layer)
+	pop_ups.name = "PopUps"
+	pop_ups.ripples = ripples
+	for layer: Node2D in [water_layer, ripples, terrain_layer, aerator_layer, object_layer, pop_ups]:
+		add_child(layer)
+	Events.fish_caught.connect(_on_fish_caught)
 	Game.game_started.connect(_build_map)
 	_build_map()
 
@@ -65,15 +87,19 @@ func _process(_delta: float) -> void:
 	if dynamic_key != _dynamic_key:
 		_dynamic_key = dynamic_key
 		_rebuild_dynamic_objects(sim, look)
+	_flash_bite_lights()
 
 
 # --- The map that doesn't move ------------------------------------------------------------
 
 ## Creates a sprite for every tile, reed bed, tree and the hut. Called for each new game.
 func _build_map() -> void:
-	for layer in [terrain_layer, aerator_layer, object_layer]:
+	for layer in [water_layer, terrain_layer, aerator_layer, object_layer]:
 		for child in layer.get_children():
 			child.queue_free()
+	ripples.clear()
+	_bites.clear()
+	_bite_lights.clear()
 	_land_tile_sprites.clear()
 	_tree_sprites.clear()
 	dynamic_objects.clear()
@@ -88,7 +114,7 @@ func _build_map() -> void:
 		var depth_index := clampi(floori(map_tile.depth / 0.95), 0, 9)
 		var water := terrain_sheet.make_sprite("water_depth_%d" % depth_index)
 		water.position = LakeGeometry.grid_to_world(map_tile.x, map_tile.y)
-		terrain_layer.add_child(water)
+		water_layer.add_child(water)
 	for map_tile in sim.map_tiles:
 		if map_tile.has_reeds:
 			var reeds := object_sheet.make_sprite("reeds_%d" % mini(2, roundi(map_tile.shade * 2.0)))
@@ -151,12 +177,15 @@ func _rebuild_dynamic_objects(sim: Simulation, look: LakeLook) -> void:
 	for node in dynamic_objects:
 		node.queue_free()
 	dynamic_objects.clear()
+	_bite_lights.clear()
+	bivvy_glow_positions.clear()
 	_add_fence(sim)
 	_add_aerators(sim)
 	for angler in sim.state.anglers:
 		_add_car(angler)
 	for swim in sim.state.swims:
 		_add_swim(sim, swim, look)
+	bivvy_glows_changed.emit()
 
 
 func _fence_state(condition: float) -> String:
@@ -245,6 +274,8 @@ func _add_swim(sim: Simulation, swim: Swim, look: LakeLook) -> void:
 	var swim_position := LakeGeometry.grid_to_world(swim.tile.x, swim.tile.y)
 	var swim_node := _add_sorted(swim_sheet.make_sprite(frame), swim_position, swim.tile.x + swim.tile.y + (direction.x + direction.y) * 0.32, true)
 	swim_node.add_child(_make_peg_number(swim, direction, swim_position - swim_node.position))
+	if angler != null and angler.style != "float":
+		_add_bite_lights(angler, frame, swim_node, swim_position - swim_node.position)
 	if stays_overnight:
 		var bivvy_look := ("snow_" if look.is_snowy() else "") + ("night" if look.is_night else "day")
 		if bivvy_look == "snow_day":
@@ -252,6 +283,46 @@ func _add_swim(sim: Simulation, swim: Swim, look: LakeLook) -> void:
 		var bivvy_frame := "bivvy_%s_%s" % [direction_name, bivvy_look]
 		var offset: Array = bivvy_sheet.frames[bivvy_frame].grid_offset
 		_add_sorted(bivvy_sheet.make_sprite(bivvy_frame), swim_position, swim.tile.x + offset[0] + swim.tile.y + offset[1], true)
+		if look.is_night:
+			bivvy_glow_positions.append(LakeGeometry.grid_to_world_on_land(swim.tile.x + offset[0], swim.tile.y + offset[1]))
+
+
+# --- Bite alarms --------------------------------------------------------------------------
+
+## A small light on each rod's alarm, hidden until there's a bite.
+func _add_bite_lights(angler: Angler, frame: String, swim_node: Node2D, swim_offset: Vector2) -> void:
+	var lights: Array[Node2D] = []
+	var spots := swim_sheet.frame_points(frame, "bite_alarm_lights")
+	for rod in spots.size():
+		var light := Node2D.new()
+		light.position = swim_offset + spots[rod]
+		light.visible = false
+		var glow := effects_sheet.make_sprite("glow")
+		glow.scale *= BITE_GLOW_RADIUS / GLOW_SPRITE_RADIUS
+		glow.modulate = Color(BITE_LIGHT_COLOURS[rod], 0.85)
+		light.add_child(glow)
+		light.add_child(effects_sheet.make_sprite("light_core"))
+		swim_node.add_child(light)
+		lights.append(light)
+	_bite_lights[angler.id] = lights
+
+
+## Carp anglers' alarms sound on a bite. Float anglers just watch the float.
+func _on_fish_caught(_record: CatchRecord, angler: Angler, _fish: Fish, _is_species_record: bool, _is_first_catch: bool) -> void:
+	if angler.style != "float":
+		_bites[angler.id] = {"started": Time.get_ticks_msec(), "rod": randi() % 2}
+
+
+func _flash_bite_lights() -> void:
+	for angler_id: int in _bites.keys():
+		var bite: Dictionary = _bites[angler_id]
+		var elapsed: int = Time.get_ticks_msec() - bite.started
+		var is_over := elapsed >= BITE_MILLISECONDS
+		var lights: Array = _bite_lights.get(angler_id, [])
+		for rod in lights.size():
+			(lights[rod] as Node2D).visible = not is_over and rod == bite.rod and elapsed / BITE_FLASH_MILLISECONDS % 2 == 0
+		if is_over:
+			_bites.erase(angler_id)
 
 
 ## The peg number on the swim's board. The board is part of the sprite; the number is a Label.

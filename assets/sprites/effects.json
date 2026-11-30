@@ -1,0 +1,78 @@
+{
+	"image": "effects.png",
+	"scale": 2,
+	"cell_width": 112,
+	"cell_height": 112,
+	"anchor_x": 56,
+	"anchor_y": 56,
+	"columns": 11,
+	"note": "White, tinted in game. glow: a soft light 26 game pixels in radius (bivvies, bite alarms). light_core: the bright middle of a bite alarm light. ripple_<0-8>: a spreading ring on the water, smallest first. Anchor = the middle.",
+	"frames": {
+		"glow": {
+			"x": 0,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"light_core": {
+			"x": 112,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"ripple_0": {
+			"x": 224,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"ripple_1": {
+			"x": 336,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"ripple_2": {
+			"x": 448,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"ripple_3": {
+			"x": 560,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"ripple_4": {
+			"x": 672,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"ripple_5": {
+			"x": 784,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"ripple_6": {
+			"x": 896,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"ripple_7": {
+			"x": 1008,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"ripple_8": {
+			"x": 1120,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		}
+	}
+}

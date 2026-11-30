@@ -36,8 +36,8 @@ The conversion plan is the doc "Fishery Tycoon: Godot conversion guide" (10 phas
   `settings/` the cog menu and the hidden debug menu. `sim_debug/` is a temporary text screen for watching the sim.
 - `tools/`: `balance_sim.gd`, the parity test and `save_fixtures/` (makes the old saves in `tests/saves/`).
 - `assets/ui/`: `game_theme.tres` (the one Theme every screen uses) and the SVG icons, drawn white and tinted by the theme.
-- `tests/`: `test_saves.gd`, `test_game_loop.gd`, `test_hud.gd`, `test_title.gd` and
-  `test_settings_menu.gd`.
+- `tests/`: `test_saves.gd`, `test_game_loop.gd`, `test_hud.gd`, `test_title.gd`,
+  `test_settings_menu.gd` and `test_lake_view.gd`.
 
 ## Game loop
 - A new sim event type needs a signal in `Events` and a line in `emit_event()`; `test_game_loop.gd` fails without it.
@@ -51,6 +51,13 @@ The conversion plan is the doc "Fishery Tycoon: Godot conversion guide" (10 phas
 - Run `godot --headless --script res://tests/test_hud.gd` (and `test_title.gd`, `test_settings_menu.gd`) after changes to those screens.
 - A new debug event needs a button in `debug_pane.tscn` with `event_kind` metadata, and a line in `test_settings_menu.gd`.
 - Tests must set `Game.save_path` (and `Settings.path`) to test files: closing the title screen turns autosave on.
+
+## The lake
+- `LakeView` draws the map and what's on it, `LakePopUps` the messages over swims, `LakeRipples` rings on the water,
+  `LakeLight` night, dawn, weather and bivvy glow. Canvas layers: map 0, light 2, glow 3, HUD 10.
+- `LakeView` throws away and redraws swims, anglers and cars when anything about them changes, so anything that must
+  last longer (a bite) is kept by angler id, not on the node.
+- Run `godot --headless --script res://tests/test_lake_view.gd` after changes here.
 
 ## Saves
 - A new field in a state class needs adding to both its encode and decode in `SaveCodec`. If old saves need

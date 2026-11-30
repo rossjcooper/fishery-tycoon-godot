@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/lake/lake_pop_up.gd" id="1_script"]
+
+[node name="LakePopUp" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Pill" type="PanelContainer" parent="."]
+mouse_filter = 2
+theme_type_variation = &"InfoPill"
+
+[node name="Text" type="Label" parent="Pill"]
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="Bubble" type="Sprite2D" parent="."]

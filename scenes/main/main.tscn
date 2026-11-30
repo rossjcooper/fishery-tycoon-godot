@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scenes/lake/lake_view.gd" id="2_lake"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/rename_lake_dialog.tscn" id="8_rename"]
 [ext_resource type="PackedScene" path="res://scenes/title/title_screen.tscn" id="9_title"]
 [ext_resource type="PackedScene" path="res://scenes/settings/settings_menu.tscn" id="10_settings"]
+[ext_resource type="PackedScene" path="res://scenes/lake/lake_light.tscn" id="11_light"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -20,7 +21,11 @@ script = ExtResource("2_lake")
 [node name="LakeCamera" type="Camera2D" parent="."]
 script = ExtResource("3_camera")
 
+[node name="LakeLight" parent="." node_paths=PackedStringArray("lake_view") instance=ExtResource("11_light")]
+lake_view = NodePath("../LakeView")
+
 [node name="Hud" type="CanvasLayer" parent="."]
+layer = 10
 
 [node name="SimDebug" parent="Hud" instance=ExtResource("4_debug")]
 visible = false

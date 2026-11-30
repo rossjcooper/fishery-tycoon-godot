@@ -23,3 +23,4 @@ so the Godot version starts out looking the same. They're yours to edit or repla
 | lake_objects | reeds, aerator (off, and an 8-frame running animation), fence pieces for each side in every state, otter, poacher × 8 directions, CCTV, gate |
 | fish_shadows | top-down shadows for all 7 species × 9 tail positions |
 | wildlife_and_effects | mallard drake, hen and swan (swimming, 8 flying frames), leaping carp, happy/sad bubbles |
+| effects | soft glow, bite alarm light and water ripples, all white and tinted in game (made by `tools/sprite_export/make_effects.gd`) |

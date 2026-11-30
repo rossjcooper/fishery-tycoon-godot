@@ -225,6 +225,50 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="StyleBoxFlat" id="pill_cash"]
+content_margin_left = 7.0
+content_margin_top = 1.0
+content_margin_right = 7.0
+content_margin_bottom = 1.0
+bg_color = Color(0.122, 0.42, 0.227, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="pill_fish"]
+content_margin_left = 7.0
+content_margin_top = 1.0
+content_margin_right = 7.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="pill_record"]
+content_margin_left = 7.0
+content_margin_top = 1.0
+content_margin_right = 7.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 0.482, 0.224, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="pill_info"]
+content_margin_left = 7.0
+content_margin_top = 1.0
+content_margin_right = 7.0
+content_margin_bottom = 1.0
+bg_color = Color(0.078, 0.118, 0.098, 0.8)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [resource]
 default_font_size = 15
 Button/colors/font_color = Color(0.953, 0.969, 0.945, 1)
@@ -373,3 +417,23 @@ BackButton/styles/normal = SubResource("nothing")
 BackButton/styles/hover = SubResource("nothing")
 BackButton/styles/pressed = SubResource("nothing")
 BackButton/styles/hover_pressed = SubResource("nothing")
+CashPill/base_type = &"PanelContainer"
+CashPill/styles/panel = SubResource("pill_cash")
+CashPillText/base_type = &"Label"
+CashPillText/colors/font_color = Color(1, 1, 1, 1)
+CashPillText/font_sizes/font_size = 12
+FishPill/base_type = &"PanelContainer"
+FishPill/styles/panel = SubResource("pill_fish")
+FishPillText/base_type = &"Label"
+FishPillText/colors/font_color = Color(0.09, 0.149, 0.114, 1)
+FishPillText/font_sizes/font_size = 12
+RecordPill/base_type = &"PanelContainer"
+RecordPill/styles/panel = SubResource("pill_record")
+RecordPillText/base_type = &"Label"
+RecordPillText/colors/font_color = Color(0.09, 0.149, 0.114, 1)
+RecordPillText/font_sizes/font_size = 12
+InfoPill/base_type = &"PanelContainer"
+InfoPill/styles/panel = SubResource("pill_info")
+InfoPillText/base_type = &"Label"
+InfoPillText/colors/font_color = Color(1, 1, 1, 1)
+InfoPillText/font_sizes/font_size = 12

@@ -1,0 +1,64 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/lake/lake_light.gd" id="1_script"]
+
+[sub_resource type="Gradient" id="fog_gradient"]
+colors = PackedColorArray(0.886, 0.902, 0.91, 1, 0.886, 0.902, 0.91, 0.6)
+
+[sub_resource type="GradientTexture2D" id="fog_texture"]
+gradient = SubResource("fog_gradient")
+fill_to = Vector2(0, 1)
+
+[node name="LakeLight" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1_script")
+
+[node name="Gloom" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.275, 0.314, 0.361, 0)
+
+[node name="Fog" type="TextureRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("fog_texture")
+expand_mode = 1
+
+[node name="Warm" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.549, 0.235, 0)
+
+[node name="Night" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.031, 0.063, 0.204, 0)
+
+[node name="GlowLayer" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 3
+follow_viewport_enabled = true
+
+[node name="Glows" type="Node2D" parent="GlowLayer"]
+unique_name_in_owner = true
