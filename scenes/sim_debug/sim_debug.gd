@@ -2,7 +2,7 @@ extends Control
 ## A temporary text-only screen for watching the ported simulation run (Phase 1).
 ## It's replaced by the real map and HUD from Phase 2 on, but it shows how a screen
 ## talks to the Game autoload: read Game.simulation, call its methods, and listen
-## to Game.sim_event and Game.time_advanced.
+## to the signals in Events and Game.time_advanced.
 
 const MAX_LOG_LINES := 60
 
@@ -37,7 +37,7 @@ func _ready() -> void:
 	_add_action("New game", func() -> void:
 		Game.new_game()
 		_log("New game started."))
-	Game.sim_event.connect(_on_sim_event)
+	_connect_events()
 	Game.time_advanced.connect(_refresh)
 	Game.speed_changed.connect(func(_speed: int) -> void: _refresh())
 	_log("Tap Build a swim a few times, then Accept requests as they come in.")
@@ -77,27 +77,32 @@ func _refresh() -> void:
 		(speed_buttons.get_child(i) as Button).button_pressed = Game.SPEEDS[i] == Game.speed
 
 
-func _on_sim_event(event: Dictionary) -> void:
-	match event.type:
-		"angler_arrived":
-			_log("%s arrived at peg %d and paid %s." % [event.angler.name, event.angler.peg, TextFormat.money(event.fee)])
-		"catch":
-			var record: CatchRecord = event.record
-			var line := "%s caught a %s %s on peg %d." % [record.angler_name, TextFormat.weight(record.weight_lb), GameDefs.SPECIES[record.species].name.to_lower(), record.peg]
-			if event.is_species_record:
-				line = "[b]New lake record![/b] " + line
-			_log(line)
-		"angler_left":
-			_log("%s went home %s." % [event.angler.name, "happy" if event.catch_count > 0 else "after a blank"])
-		"request":
-			_log("Booking request from %s for peg %d." % [event.request.angler_name, event.request.peg])
-		"raid_started":
-			_log("[color=#ff6b6b]A poacher is on the bank! Tap Chase poacher.[/color]")
-		"day":
-			pass
-		_:
-			if Game.simulation.state.inbox.size() > 0 and event.type in ["fence_gap", "tree_fell", "otter_signs", "otter_in", "otter_kill", "oxygen_alert", "fish_poached", "poacher_tip_off", "receptionist_quit", "starving", "hungry"]:
-				_log(Game.simulation.state.inbox[0].text)
+func _connect_events() -> void:
+	Events.angler_arrived.connect(func(angler: Angler, fee: int) -> void:
+		_log("%s arrived at peg %d and paid %s." % [angler.name, angler.peg, TextFormat.money(fee)]))
+	Events.fish_caught.connect(_on_fish_caught)
+	Events.angler_left.connect(func(angler: Angler, catch_count: int, _best_lb: float) -> void:
+		_log("%s went home %s." % [angler.name, "happy" if catch_count > 0 else "after a blank"]))
+	Events.booking_requested.connect(func(request: Booking) -> void:
+		_log("Booking request from %s for peg %d." % [request.angler_name, request.peg]))
+	Events.raid_started.connect(func(_raid: PoachingRaid) -> void:
+		_log("[color=#ff6b6b]A poacher is on the bank! Tap Chase poacher.[/color]"))
+	# These all come with an inbox message, so show that. unbind() drops a signal's
+	# arguments, because _log_latest_message doesn't take any.
+	for event_signal: Signal in [Events.otter_prints_found, Events.otter_got_in, Events.poacher_tip_off, Events.receptionist_quit, Events.fish_starving]:
+		event_signal.connect(_log_latest_message)
+	for event_signal: Signal in [Events.fence_gap_opened, Events.tree_fell_on_fence, Events.otter_killed_fish, Events.oxygen_alert, Events.fish_poached, Events.fish_going_hungry]:
+		event_signal.connect(_log_latest_message.unbind(1))
+
+
+func _on_fish_caught(record: CatchRecord, _angler: Angler, _fish: Fish, is_species_record: bool, _is_first_catch: bool) -> void:
+	var line := "%s caught a %s %s on peg %d." % [record.angler_name, TextFormat.weight(record.weight_lb), GameDefs.SPECIES[record.species].name.to_lower(), record.peg]
+	_log("[b]New lake record![/b] " + line if is_species_record else line)
+
+
+func _log_latest_message() -> void:
+	if not Game.simulation.state.inbox.is_empty():
+		_log(Game.simulation.state.inbox[0].text)
 
 
 func _on_build_swim_pressed() -> void:

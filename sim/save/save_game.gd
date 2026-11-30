@@ -39,13 +39,17 @@ static func exists(path: String = PATH) -> bool:
 	return FileAccess.file_exists(path)
 
 
-## Writes a temporary file and swaps it in, so a crash part-way can't ruin the old save.
 static func write(state: GameState, path: String = PATH) -> Error:
+	return write_text(to_text(state), path)
+
+
+## Writes a temporary file and swaps it in, so a crash part-way can't ruin the old save.
+static func write_text(text: String, path: String = PATH) -> Error:
 	var temporary_path := path + ".new"
 	var file := FileAccess.open(temporary_path, FileAccess.WRITE)
 	if file == null:
 		return FileAccess.get_open_error()
-	var was_stored := file.store_string(to_text(state))
+	var was_stored := file.store_string(text)
 	file.close()
 	if not was_stored:
 		return ERR_FILE_CANT_WRITE

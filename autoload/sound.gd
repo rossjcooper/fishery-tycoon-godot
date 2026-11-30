@@ -16,6 +16,9 @@ func _ready() -> void:
 	_effects_player = AudioStreamPlayer.new()
 	_effects_player.max_polyphony = 4
 	add_child(_effects_player)
+	# Standing rule: a tree breaking the fence counts as demolition. unbind(1) drops the
+	# signal's fence section, which demolish() doesn't take.
+	Events.tree_fell_on_fence.connect(demolish.unbind(1))
 
 
 ## Something was built: a swim, an aerator, and anything buildable in future.
