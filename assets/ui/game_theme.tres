@@ -1,0 +1,218 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxFlat" id="button_normal"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.165, 0.267, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="button_hover"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.212, 0.333, 0.255, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="button_on"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.482, 0.224, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="button_focus"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.482, 0.224, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxEmpty" id="nothing"]
+
+[sub_resource type="StyleBoxFlat" id="header"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.071, 0.133, 0.094, 0.92)
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 8
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="bar"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.071, 0.133, 0.094, 0.92)
+
+[sub_resource type="StyleBoxFlat" id="segment"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.25)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="pill_open"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 3.0
+bg_color = Color(0.498, 0.827, 0.42, 0.18)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="pill_closed"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 0.42, 0.357, 0.2)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="card"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.09, 0.149, 0.114, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="toast"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="text_box"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.059, 0.11, 0.078, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.482, 0.224, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[resource]
+default_font_size = 15
+Button/colors/font_color = Color(0.953, 0.969, 0.945, 1)
+Button/colors/font_hover_color = Color(0.953, 0.969, 0.945, 1)
+Button/colors/font_focus_color = Color(0.953, 0.969, 0.945, 1)
+Button/colors/font_pressed_color = Color(0.106, 0.071, 0.031, 1)
+Button/colors/font_hover_pressed_color = Color(0.106, 0.071, 0.031, 1)
+Button/colors/icon_normal_color = Color(0.953, 0.969, 0.945, 1)
+Button/colors/icon_hover_color = Color(0.953, 0.969, 0.945, 1)
+Button/colors/icon_focus_color = Color(0.953, 0.969, 0.945, 1)
+Button/colors/icon_pressed_color = Color(0.106, 0.071, 0.031, 1)
+Button/colors/icon_hover_pressed_color = Color(0.106, 0.071, 0.031, 1)
+Button/styles/normal = SubResource("button_normal")
+Button/styles/hover = SubResource("button_hover")
+Button/styles/pressed = SubResource("button_on")
+Button/styles/hover_pressed = SubResource("button_on")
+Button/styles/focus = SubResource("button_focus")
+Label/colors/font_color = Color(0.953, 0.969, 0.945, 1)
+LineEdit/colors/font_color = Color(0.953, 0.969, 0.945, 1)
+LineEdit/font_sizes/font_size = 16
+LineEdit/styles/normal = SubResource("text_box")
+LineEdit/styles/focus = SubResource("nothing")
+BarPanel/base_type = &"PanelContainer"
+BarPanel/styles/panel = SubResource("bar")
+CardPanel/base_type = &"PanelContainer"
+CardPanel/styles/panel = SubResource("card")
+ClosedPill/base_type = &"Button"
+ClosedPill/colors/font_color = Color(1, 0.482, 0.42, 1)
+ClosedPill/colors/font_hover_color = Color(1, 0.482, 0.42, 1)
+ClosedPill/colors/font_pressed_color = Color(1, 0.482, 0.42, 1)
+ClosedPill/colors/font_hover_pressed_color = Color(1, 0.482, 0.42, 1)
+ClosedPill/font_sizes/font_size = 12
+ClosedPill/styles/normal = SubResource("pill_closed")
+ClosedPill/styles/hover = SubResource("pill_closed")
+ClosedPill/styles/pressed = SubResource("pill_closed")
+ClosedPill/styles/hover_pressed = SubResource("pill_closed")
+HeaderNameButton/base_type = &"Button"
+HeaderNameButton/colors/font_pressed_color = Color(0.953, 0.969, 0.945, 1)
+HeaderNameButton/colors/font_hover_pressed_color = Color(0.953, 0.969, 0.945, 1)
+HeaderNameButton/colors/icon_normal_color = Color(0.953, 0.969, 0.945, 0.6)
+HeaderNameButton/colors/icon_hover_color = Color(0.953, 0.969, 0.945, 0.9)
+HeaderNameButton/colors/icon_pressed_color = Color(0.953, 0.969, 0.945, 0.9)
+HeaderNameButton/colors/icon_hover_pressed_color = Color(0.953, 0.969, 0.945, 0.9)
+HeaderNameButton/constants/h_separation = 6
+HeaderNameButton/font_sizes/font_size = 19
+HeaderNameButton/styles/normal = SubResource("nothing")
+HeaderNameButton/styles/hover = SubResource("nothing")
+HeaderNameButton/styles/pressed = SubResource("nothing")
+HeaderNameButton/styles/hover_pressed = SubResource("nothing")
+HeaderPanel/base_type = &"PanelContainer"
+HeaderPanel/styles/panel = SubResource("header")
+MutedLabel/base_type = &"Label"
+MutedLabel/colors/font_color = Color(0.722, 0.796, 0.741, 1)
+MutedLabel/font_sizes/font_size = 12
+OpenPill/base_type = &"Button"
+OpenPill/colors/font_color = Color(0.545, 0.878, 0.478, 1)
+OpenPill/colors/font_hover_color = Color(0.545, 0.878, 0.478, 1)
+OpenPill/colors/font_pressed_color = Color(0.545, 0.878, 0.478, 1)
+OpenPill/colors/font_hover_pressed_color = Color(0.545, 0.878, 0.478, 1)
+OpenPill/font_sizes/font_size = 12
+OpenPill/styles/normal = SubResource("pill_open")
+OpenPill/styles/hover = SubResource("pill_open")
+OpenPill/styles/pressed = SubResource("pill_open")
+OpenPill/styles/hover_pressed = SubResource("pill_open")
+PrimaryButton/base_type = &"Button"
+PrimaryButton/colors/font_color = Color(0.106, 0.071, 0.031, 1)
+PrimaryButton/colors/font_hover_color = Color(0.106, 0.071, 0.031, 1)
+PrimaryButton/colors/font_focus_color = Color(0.106, 0.071, 0.031, 1)
+PrimaryButton/styles/normal = SubResource("button_on")
+PrimaryButton/styles/hover = SubResource("button_on")
+SegmentPanel/base_type = &"PanelContainer"
+SegmentPanel/styles/panel = SubResource("segment")
+ToastPanel/base_type = &"PanelContainer"
+ToastPanel/styles/panel = SubResource("toast")

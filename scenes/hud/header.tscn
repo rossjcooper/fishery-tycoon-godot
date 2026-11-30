@@ -1,0 +1,158 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/hud/header.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/rename.svg" id="2_rename"]
+[ext_resource type="Texture2D" path="res://assets/ui/weather/sunny.svg" id="3_sunny"]
+[ext_resource type="Texture2D" path="res://assets/ui/weather/frost.svg" id="4_frost"]
+[ext_resource type="Texture2D" path="res://assets/ui/weather/lying_snow.svg" id="5_lying"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/play.svg" id="6_play"]
+
+[node name="Header" type="PanelContainer"]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_type_variation = &"HeaderPanel"
+script = ExtResource("1_script")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TopRow" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LakeNameButton" type="Button" parent="Rows/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+tooltip_text = "Rename lake"
+accessibility_name = "Rename lake"
+focus_mode = 0
+theme_type_variation = &"HeaderNameButton"
+text = "Willow Pond"
+icon = ExtResource("2_rename")
+alignment = 0
+text_overrun_behavior = 3
+icon_alignment = 2
+
+[node name="OpenPill" type="Button" parent="Rows/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+accessibility_name = "Lake status"
+theme_type_variation = &"OpenPill"
+text = "OPEN"
+
+[node name="Spacer" type="Control" parent="Rows/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Money" type="Label" parent="Rows/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "£5,000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="LowerRow" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="WeatherRow" type="HBoxContainer" parent="Rows/LowerRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 0
+theme_override_constants/separation = 3
+
+[node name="WeatherIcon" type="TextureRect" parent="Rows/LowerRow/WeatherRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_sunny")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FrostIcon" type="TextureRect" parent="Rows/LowerRow/WeatherRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(19, 19)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_frost")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LyingSnowIcon" type="TextureRect" parent="Rows/LowerRow/WeatherRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(19, 19)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("5_lying")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Temperatures" type="VBoxContainer" parent="Rows/LowerRow/WeatherRow"]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="AirTemperature" type="Label" parent="Rows/LowerRow/WeatherRow/Temperatures"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "12°"
+
+[node name="WaterTemperature" type="Label" parent="Rows/LowerRow/WeatherRow/Temperatures"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 11
+text = "Water 10°"
+
+[node name="Spacer" type="Control" parent="Rows/LowerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ClockColumn" type="VBoxContainer" parent="Rows/LowerRow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ClockRow" type="HBoxContainer" parent="Rows/LowerRow/ClockColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="SpeedIcon" type="TextureRect" parent="Rows/LowerRow/ClockColumn/ClockRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_play")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Clock" type="Label" parent="Rows/LowerRow/ClockColumn/ClockRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+text = "06:00"
+horizontal_alignment = 2
+
+[node name="Date" type="Label" parent="Rows/LowerRow/ClockColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Mon · Spring · day 1 · Year 1"
+horizontal_alignment = 2

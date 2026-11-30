@@ -1,9 +1,13 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scenes/lake/lake_view.gd" id="2_lake"]
 [ext_resource type="Script" path="res://scenes/lake/lake_camera.gd" id="3_camera"]
 [ext_resource type="PackedScene" path="res://scenes/sim_debug/sim_debug.tscn" id="4_debug"]
+[ext_resource type="PackedScene" path="res://scenes/hud/header.tscn" id="5_header"]
+[ext_resource type="PackedScene" path="res://scenes/hud/bottom_bar.tscn" id="6_bar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/toast.tscn" id="7_toast"]
+[ext_resource type="PackedScene" path="res://scenes/ui/rename_lake_dialog.tscn" id="8_rename"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -19,33 +23,24 @@ script = ExtResource("3_camera")
 [node name="SimDebug" parent="Hud" instance=ExtResource("4_debug")]
 visible = false
 
-[node name="TopBar" type="PanelContainer" parent="Hud"]
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 64.0
-grow_horizontal = 2
-
-[node name="Rows" type="VBoxContainer" parent="Hud/TopBar"]
-layout_mode = 2
-
-[node name="LakeName" type="Label" parent="Hud/TopBar/Rows"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-
-[node name="Status" type="Label" parent="Hud/TopBar/Rows"]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="BottomBar" type="HBoxContainer" parent="Hud"]
-unique_name_in_owner = true
-anchors_preset = 12
+[node name="SimDebugButton" type="Button" parent="Hud"]
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = -56.0
-offset_right = -8.0
-offset_bottom = -8.0
-grow_horizontal = 2
-grow_vertical = 0
+offset_left = -72.0
+offset_right = -12.0
+grow_horizontal = 0
+focus_mode = 0
+toggle_mode = true
+text = "Sim"
+
+[node name="Header" parent="Hud" instance=ExtResource("5_header")]
+
+[node name="BottomBar" parent="Hud" instance=ExtResource("6_bar")]
+
+[node name="RenameLakeDialog" parent="Hud" instance=ExtResource("8_rename")]
+visible = false
+
+[node name="Toast" parent="Hud" instance=ExtResource("7_toast")]

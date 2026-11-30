@@ -31,15 +31,22 @@ The conversion plan is the doc "Fishery Tycoon: Godot conversion guide" (10 phas
     stable sort, hypot), `TextFormat` (money, lb/oz, fish names).
 - `autoload/`: `Game` (owns the Simulation, runs time each frame, menu pause, loads and autosaves), `Events` (a typed
   signal for each sim event), `Settings` (`user://settings.cfg`) and `Sound`.
-- `scenes/`: screens. `sim_debug/` is a temporary text screen for watching the sim.
+- `scenes/`: screens. `main/` joins the pieces up; `hud/` the header and bottom bar; `ui/` shared pieces (toast,
+  rename pop-up); `lake/` the map. `sim_debug/` is a temporary text screen for watching the sim.
 - `tools/`: `balance_sim.gd`, the parity test and `save_fixtures/` (makes the old saves in `tests/saves/`).
-- `tests/`: `test_saves.gd` and `test_game_loop.gd`.
+- `assets/ui/`: `game_theme.tres` (the one Theme every screen uses) and the SVG icons, drawn white and tinted by the theme.
+- `tests/`: `test_saves.gd`, `test_game_loop.gd` and `test_hud.gd`.
 
 ## Game loop
 - A new sim event type needs a signal in `Events` and a line in `emit_event()`; `test_game_loop.gd` fails without it.
 - Every menu calls `Game.menu_opened(self)` and `Game.menu_closed(self)`. The title and record screens pass `true`
   so they pause whatever the setting. Never use `get_tree().paused`.
 - Run `godot --headless --script res://tests/test_game_loop.gd` after changes to the autoloads.
+
+## HUD and screens
+- Style controls with a type variation in `game_theme.tres` (`PrimaryButton`, `CardPanel`...), not per-node styles.
+- New SVG icons import as `SVG` / `DPITexture` (copy another icon's importer), so they stay sharp on phones.
+- Run `godot --headless --script res://tests/test_hud.gd` after changes to the HUD.
 
 ## Saves
 - A new field in a state class needs adding to both its encode and decode in `SaveCodec`. If old saves need

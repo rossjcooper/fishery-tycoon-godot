@@ -1,0 +1,167 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/hud/bottom_bar.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/pause.svg" id="pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/play.svg" id="play"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/fast_forward.svg" id="fast_forward"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/fast_forward_50.svg" id="fast_forward_50"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/build.svg" id="build"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/stock.svg" id="stock"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/records.svg" id="records"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/business.svg" id="business"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/lake.svg" id="lake"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/settings.svg" id="settings"]
+
+[sub_resource type="ButtonGroup" id="speeds"]
+
+[sub_resource type="StyleBoxFlat" id="dot"]
+bg_color = Color(1, 0.353, 0.29, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="BottomBar" type="PanelContainer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"BarPanel"
+script = ExtResource("script")
+
+[node name="Rows" type="BoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+vertical = true
+
+[node name="SpeedSegment" type="PanelContainer" parent="Rows"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"SegmentPanel"
+
+[node name="SpeedButtons" type="HBoxContainer" parent="Rows/SpeedSegment"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Pause" type="Button" parent="Rows/SpeedSegment/SpeedButtons"]
+custom_minimum_size = Vector2(46, 44)
+layout_mode = 2
+tooltip_text = "Pause"
+accessibility_name = "Pause"
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("speeds")
+icon = ExtResource("pause")
+icon_alignment = 1
+
+[node name="Play" type="Button" parent="Rows/SpeedSegment/SpeedButtons"]
+custom_minimum_size = Vector2(46, 44)
+layout_mode = 2
+tooltip_text = "Play"
+accessibility_name = "Play"
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("speeds")
+icon = ExtResource("play")
+icon_alignment = 1
+
+[node name="FastForward" type="Button" parent="Rows/SpeedSegment/SpeedButtons"]
+custom_minimum_size = Vector2(46, 44)
+layout_mode = 2
+tooltip_text = "Fast forward 10×"
+accessibility_name = "Fast forward 10×"
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("speeds")
+icon = ExtResource("fast_forward")
+icon_alignment = 1
+
+[node name="FastForward50" type="Button" parent="Rows/SpeedSegment/SpeedButtons"]
+custom_minimum_size = Vector2(46, 44)
+layout_mode = 2
+tooltip_text = "Fast forward 50×"
+accessibility_name = "Fast forward 50×"
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("speeds")
+icon = ExtResource("fast_forward_50")
+icon_alignment = 1
+
+[node name="ScreenButtons" type="HBoxContainer" parent="Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Build" type="Button" parent="Rows/ScreenButtons"]
+custom_minimum_size = Vector2(46, 44)
+layout_mode = 2
+tooltip_text = "Build"
+accessibility_name = "Build"
+focus_mode = 0
+icon = ExtResource("build")
+icon_alignment = 1
+
+[node name="Stock" type="Button" parent="Rows/ScreenButtons"]
+custom_minimum_size = Vector2(46, 44)
+layout_mode = 2
+tooltip_text = "Stock"
+accessibility_name = "Stock"
+focus_mode = 0
+icon = ExtResource("stock")
+icon_alignment = 1
+
+[node name="Records" type="Button" parent="Rows/ScreenButtons"]
+custom_minimum_size = Vector2(46, 44)
+layout_mode = 2
+tooltip_text = "Records"
+accessibility_name = "Records"
+focus_mode = 0
+icon = ExtResource("records")
+icon_alignment = 1
+
+[node name="Business" type="Button" parent="Rows/ScreenButtons"]
+custom_minimum_size = Vector2(46, 44)
+layout_mode = 2
+tooltip_text = "Business"
+accessibility_name = "Business"
+focus_mode = 0
+icon = ExtResource("business")
+icon_alignment = 1
+
+[node name="Lake" type="Button" parent="Rows/ScreenButtons"]
+custom_minimum_size = Vector2(46, 44)
+layout_mode = 2
+tooltip_text = "Lake"
+accessibility_name = "Lake"
+focus_mode = 0
+icon = ExtResource("lake")
+icon_alignment = 1
+
+[node name="AlertDot" type="Panel" parent="Rows/ScreenButtons/Lake"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -14.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 14.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("dot")
+
+[node name="Settings" type="Button" parent="Rows/ScreenButtons"]
+custom_minimum_size = Vector2(46, 44)
+layout_mode = 2
+tooltip_text = "Settings"
+accessibility_name = "Settings"
+focus_mode = 0
+icon = ExtResource("settings")
+icon_alignment = 1
