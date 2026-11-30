@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/lake/poacher_marker.gd" id="1_script"]
+
+[node name="PoacherMarker" type="CanvasLayer"]
+layer = 4
+visible = false
+script = ExtResource("1_script")
+
+[node name="Marker" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Beam" type="Sprite2D" parent="Marker"]
+unique_name_in_owner = true
+
+[node name="Ring" type="Sprite2D" parent="Marker"]
+unique_name_in_owner = true
+
+[node name="LabelHolder" type="Control" parent="Marker"]
+unique_name_in_owner = true
+mouse_filter = 2
+
+[node name="TimeBar" type="ProgressBar" parent="Marker/LabelHolder"]
+unique_name_in_owner = true
+offset_left = -22.0
+offset_right = 22.0
+offset_bottom = 7.0
+mouse_filter = 2
+theme_type_variation = &"RaidTimeBar"
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="Words" type="Label" parent="Marker/LabelHolder"]
+offset_left = -80.0
+offset_top = -19.0
+offset_right = 80.0
+offset_bottom = -2.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "Tap to chase off"
+horizontal_alignment = 1

@@ -1,0 +1,18 @@
+{
+	"image": "torch_beam.png",
+	"scale": 1,
+	"cell_width": 154,
+	"cell_height": 100,
+	"anchor_x": 2.0,
+	"anchor_y": 50.0,
+	"columns": 1,
+	"note": "A poacher's torch beam, white and tinted in game, pointing right (rotate it). Anchor = the torch.",
+	"frames": {
+		"torch_beam": {
+			"x": 0,
+			"y": 0,
+			"w": 154,
+			"h": 100
+		}
+	}
+}

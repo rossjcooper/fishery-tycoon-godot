@@ -71,7 +71,7 @@ func start_leap() -> void:
 	sprite.offset -= Vector2(0, 2) * _wildlife_sheet.pixels_per_game_pixel
 	add_child(sprite)
 	_leaps.append({"sprite": sprite, "from": from, "to": to, "is_big": is_big, "age": 0.0})
-	_splash(from, 4)
+	splash(from, 4)
 	ripples.add_ripple(from)
 	_move_leaps(0.0)
 
@@ -83,7 +83,7 @@ func _move_leaps(delta: float) -> void:
 		if leap.age >= LEAP_SECONDS:
 			_leaps.erase(leap)
 			sprite.queue_free()
-			_splash(leap.to, 14 if leap.is_big else 9)
+			splash(leap.to, 14 if leap.is_big else 9)
 			for ring in 3:
 				ripples.add_ripple(leap.to, ring * 0.22)
 			continue
@@ -101,7 +101,7 @@ func _move_leaps(delta: float) -> void:
 
 
 ## Throws up drops of water.
-func _splash(grid_position: Vector2, drop_count: int) -> void:
+func splash(grid_position: Vector2, drop_count: int) -> void:
 	for drop in drop_count:
 		var speed_across := cos(randf() * TAU) * (6.0 + randf() * 22.0)
 		var sprite := _effects_sheet.make_sprite("drop")

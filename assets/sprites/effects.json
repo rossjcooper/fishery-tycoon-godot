@@ -5,8 +5,8 @@
 	"cell_height": 112,
 	"anchor_x": 56,
 	"anchor_y": 56,
-	"columns": 12,
-	"note": "White, tinted in game. glow: a soft light 26 game pixels in radius (bivvies, bite alarms). light_core: the bright middle of a bite alarm light. ripple_<0-8>: a spreading ring on the water, smallest first. drop: a drop of water, 2 game pixels in radius. Anchor = the middle.",
+	"columns": 14,
+	"note": "White, tinted in game. glow: a soft light 26 game pixels in radius (bivvies, bite alarms). light_core: the bright middle of a bite alarm light. ripple_<0-8>: a spreading ring on the water, smallest first. drop: a drop of water, 2 game pixels in radius. shadow: under a flying bird, 18 x 6 game pixels. ring: 24 game pixels in radius. Anchor = the middle.",
 	"frames": {
 		"glow": {
 			"x": 0,
@@ -76,6 +76,18 @@
 		},
 		"drop": {
 			"x": 1232,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"shadow": {
+			"x": 1344,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"ring": {
+			"x": 1456,
 			"y": 0,
 			"w": 112,
 			"h": 112

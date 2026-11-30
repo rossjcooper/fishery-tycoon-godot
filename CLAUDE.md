@@ -37,7 +37,7 @@ The conversion plan is the doc "Fishery Tycoon: Godot conversion guide" (10 phas
 - `tools/`: `balance_sim.gd`, the parity test and `save_fixtures/` (makes the old saves in `tests/saves/`).
 - `assets/ui/`: `game_theme.tres` (the one Theme every screen uses) and the SVG icons, drawn white and tinted by the theme.
 - `tests/`: `test_saves.gd`, `test_game_loop.gd`, `test_hud.gd`, `test_title.gd`,
-  `test_settings_menu.gd` and `test_lake_view.gd`.
+  `test_settings_menu.gd`, `test_lake_view.gd` and `test_wildlife.gd`.
 
 ## Game loop
 - A new sim event type needs a signal in `Events` and a line in `emit_event()`; `test_game_loop.gd` fails without it.
@@ -54,10 +54,13 @@ The conversion plan is the doc "Fishery Tycoon: Godot conversion guide" (10 phas
 
 ## The lake
 - `LakeView` draws the map and what's on it, `LakeFishShadows` the fish, `LakeLeaps` leaps and splashes, `LakePopUps` the messages over swims, `LakeRipples` rings on the water,
-  `LakeLight` night, dawn, weather and bivvy glow. Canvas layers: map 0, light 2, glow 3, HUD 10.
+  `LakeLight` night, dawn, weather and bivvy glow. `LakeBirds`/`LakeBird`,
+  `LakeOtter` and `LakePoacher` are as named; `PoacherMarker` is the torch and "Tap to chase off". Canvas layers: map 0,
+  light 2, glow 3, poacher marker 4, HUD 10.
 - `LakeView` throws away and redraws swims, anglers and cars when anything about them changes, so anything that must
   last longer (a bite) is kept by angler id, not on the node.
-- Run `godot --headless --script res://tests/test_lake_view.gd` after changes here.
+- Run `godot --headless --script res://tests/test_lake_view.gd` and `test_wildlife.gd` after changes here.
+- A `--script` test can't name a class that uses an autoload (`LakeBird`, `LakeView`...) as a type: use the base type.
 
 ## Saves
 - A new field in a state class needs adding to both its encode and decode in `SaveCodec`. If old saves need

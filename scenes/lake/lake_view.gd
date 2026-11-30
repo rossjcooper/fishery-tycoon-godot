@@ -10,9 +10,14 @@ extends Node2D
 ##   Ripples      rings on the water (LakeRipples)
 ##   Terrain      reeds, then land tiles, back to front
 ##   Aerators     sit on the water, above the land tiles like in the web game
+##   Birds, Otter ducks and swans on the water (LakeBirds), and the otter (LakeOtter)
+##   Gasps        rings where fish gasp for air
 ##   Objects      trees, hut, fence, cars, swims, bivvies. y_sort_enabled makes Godot
 ##                draw them in order of their y position, which gives the right overlap.
 ##   Leaps        fish leaping, and their splashes (LakeLeaps)
+##   BirdsFlying  ducks and swans in the air
+##   Security     the CCTV camera and locked gate
+##   Poacher      during a raid (LakePoacher; see also PoacherMarker)
 ##   PopUps       messages that float up from swims (LakePopUps)
 ##
 ## Static things (tiles, trees) only change texture when the season or snow changes.
@@ -48,6 +53,10 @@ var terrain_layer := Node2D.new()
 var aerator_layer := Node2D.new()
 var object_layer := Node2D.new()
 var leaps := LakeLeaps.new()
+var birds := LakeBirds.new()
+var otter := LakeOtter.new()
+var poacher := LakePoacher.new()
+var security_layer := Node2D.new()
 var pop_ups := LakePopUps.new()
 var dynamic_objects: Array[Node] = []
 
@@ -77,7 +86,13 @@ func _ready() -> void:
 	leaps.name = "Leaps"
 	leaps.ripples = ripples
 	leaps.fish_shadows = fish_shadows
-	for layer: Node2D in [water_layer, fish_shadows, ripples, terrain_layer, aerator_layer, fish_shadows.gasp_layer, object_layer, leaps, pop_ups]:
+	birds.name = "Birds"
+	birds.ripples = ripples
+	birds.leaps = leaps
+	otter.name = "Otter"
+	security_layer.name = "Security"
+	poacher.name = "Poacher"
+	for layer: Node2D in [water_layer, fish_shadows, ripples, terrain_layer, aerator_layer, birds, otter, fish_shadows.gasp_layer, object_layer, leaps, birds.high_layer, security_layer, poacher, pop_ups]:
 		add_child(layer)
 	Events.fish_caught.connect(_on_fish_caught)
 	Game.game_started.connect(_build_map)
@@ -108,6 +123,8 @@ func _build_map() -> void:
 	ripples.clear()
 	leaps.clear()
 	fish_shadows.start_lake()
+	birds.start_lake()
+	otter.start_lake()
 	_bites.clear()
 	_bite_lights.clear()
 	_land_tile_sprites.clear()
@@ -171,7 +188,7 @@ func _apply_static_look(look: LakeLook) -> void:
 ## A short text summary of everything the dynamic objects depend on. When it changes, they're rebuilt.
 func _describe_dynamic_state(sim: Simulation, look: LakeLook) -> String:
 	var state := sim.state
-	var parts: PackedStringArray = [str(look.is_night), str(look.is_snowy()), str(look.is_hat_season()), str(state.aerators.is_running)]
+	var parts: PackedStringArray = [str(look.is_night), str(look.is_snowy()), str(look.is_hat_season()), str(state.aerators.is_running), str(state.security)]
 	for swim in state.swims:
 		parts.append("s%d,%d,%d" % [swim.tile.x, swim.tile.y, swim.peg])
 	for angler in state.anglers:
@@ -191,6 +208,7 @@ func _rebuild_dynamic_objects(sim: Simulation, look: LakeLook) -> void:
 	bivvy_glow_positions.clear()
 	_add_fence(sim)
 	_add_aerators(sim)
+	_add_security(sim, look)
 	for angler in sim.state.anglers:
 		_add_car(angler)
 	for swim in sim.state.swims:
@@ -259,6 +277,29 @@ func _add_aerators(sim: Simulation) -> void:
 		aerator.position = LakeGeometry.grid_to_world(position.x, position.y)
 		aerator_layer.add_child(aerator)
 		dynamic_objects.append(aerator)
+
+
+func _add_security(sim: Simulation, look: LakeLook) -> void:
+	var size := LakeGeometry.MAP_SIZE
+	if sim.state.security.cctv:
+		var camera := object_sheet.make_sprite("cctv")
+		camera.position = LakeGeometry.grid_to_world_on_land(0, size - 6)
+		_add_security_sprite(camera)
+		if look.is_night:
+			var light := effects_sheet.make_sprite("light_core")
+			light.position = camera.position + Vector2(2, -36)
+			light.scale *= 2.0
+			light.modulate = Color("#ff3b30")
+			_add_security_sprite(light)
+	if sim.state.security.gate:
+		var gate := object_sheet.make_sprite("gate")
+		gate.position = LakeGeometry.grid_to_world_on_land(4.5, size - 4)
+		_add_security_sprite(gate)
+
+
+func _add_security_sprite(sprite: Sprite2D) -> void:
+	security_layer.add_child(sprite)
+	dynamic_objects.append(sprite)
 
 
 ## Each angler's vehicle, chosen from their id so they always bring the same one (carFor()).

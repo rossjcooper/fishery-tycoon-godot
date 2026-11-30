@@ -24,14 +24,17 @@ func _ready() -> void:
 
 func add_pop_up(peg: int, kind: LakePopUp.Kind, text: String = "") -> void:
 	var swim := Game.simulation.swim_for_peg(peg)
-	if swim == null:
-		return
+	if swim != null:
+		add_pop_up_at(swim.tile, kind, text)
+
+
+func add_pop_up_at(cell: Vector2i, kind: LakePopUp.Kind, text: String = "") -> void:
 	if get_child_count() >= MOST_AT_ONCE:
 		var oldest := get_child(0)
 		remove_child(oldest)
 		oldest.queue_free()
 	var pop_up: LakePopUp = POP_UP_SCENE.instantiate()
-	pop_up.set_up(kind, text, LakeGeometry.grid_to_world_on_land(swim.tile.x, swim.tile.y))
+	pop_up.set_up(kind, text, LakeGeometry.grid_to_world_on_land(cell.x, cell.y))
 	add_child(pop_up)
 
 

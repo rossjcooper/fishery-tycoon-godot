@@ -21,6 +21,7 @@ var _pinch_start_zoom := 1.0
 var _is_mouse_down := false
 var _press_position := Vector2.ZERO
 var _has_dragged := false
+var _pan: Tween
 
 
 func _ready() -> void:
@@ -61,6 +62,8 @@ func _clamp_position() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventPanGesture or event is InputEventMagnifyGesture:
+		_stop_panning()   # the player has taken over
 	if event is InputEventScreenTouch:
 		if event.pressed:
 			_touch_positions[event.index] = event.position
@@ -120,7 +123,14 @@ func _update_pinch() -> void:
 	zoom_towards((first + second) / 2.0, _pinch_start_zoom * first.distance_to(second) / _pinch_start_distance)
 
 
-## Smoothly moves the camera to a world position (used later to pan to poachers).
+## Smoothly moves the camera to a world position (to a poacher, for example). Touching the map stops it.
 func pan_to(world_position: Vector2, duration: float = 0.8) -> void:
-	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(self, "position", world_position, duration)
+	_stop_panning()
+	_pan = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_pan.tween_property(self, "position", world_position, duration)
+
+
+func _stop_panning() -> void:
+	if _pan != null:
+		_pan.kill()
+		_pan = null

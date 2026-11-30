@@ -269,6 +269,28 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="raid_bar_back"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0.55)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="raid_bar_fill"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.353, 0.29, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [resource]
 default_font_size = 15
 Button/colors/font_color = Color(0.953, 0.969, 0.945, 1)
@@ -437,3 +459,6 @@ InfoPill/styles/panel = SubResource("pill_info")
 InfoPillText/base_type = &"Label"
 InfoPillText/colors/font_color = Color(1, 1, 1, 1)
 InfoPillText/font_sizes/font_size = 12
+RaidTimeBar/base_type = &"ProgressBar"
+RaidTimeBar/styles/background = SubResource("raid_bar_back")
+RaidTimeBar/styles/fill = SubResource("raid_bar_fill")

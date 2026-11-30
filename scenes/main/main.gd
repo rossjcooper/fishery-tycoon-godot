@@ -4,6 +4,7 @@ extends Node2D
 ## with the camera. This script joins the pieces up: they send signals, it decides what opens.
 
 @onready var lake_view: LakeView = $LakeView
+@onready var lake_camera: LakeCamera = $LakeCamera
 @onready var header: HudHeader = $Hud/Header
 @onready var bottom_bar: HudBottomBar = $Hud/BottomBar
 @onready var title_screen: TitleScreen = $Hud/TitleScreen
@@ -16,6 +17,9 @@ extends Node2D
 
 func _ready() -> void:
 	title_screen.new_game_started.connect(toast.show_message.bind("New game started"))
+	lake_camera.tapped.connect(_on_map_tapped)
+	Events.raid_started.connect(func(raid: PoachingRaid) -> void:
+		lake_camera.pan_to(LakeGeometry.grid_to_world_on_land(raid.tile.x, raid.tile.y)))
 	header.rename_requested.connect(rename_lake_dialog.open)
 	header.lake_screen_requested.connect(_open_screen.bind("Lake"))
 	bottom_bar.screen_requested.connect(_open_screen)
@@ -31,6 +35,16 @@ func _ready() -> void:
 	header.resized.connect(_fit_between_bars)
 	bottom_bar.resized.connect(_fit_between_bars)
 	_fit_between_bars()
+
+
+func _on_map_tapped(world_position: Vector2) -> void:
+	if not lake_view.poacher.is_tapped(world_position, lake_camera.zoom.x):
+		return
+	var cell := Game.simulation.state.raid.tile
+	Game.simulation.threat_rules.chase_poacher()
+	Game.save_game()
+	toast.show_message("You chased the poachers off!")
+	lake_view.pop_ups.add_pop_up_at(cell, LakePopUp.Kind.CASH, "Chased off!")
 
 
 ## The other screens are built in Phases 5 and 6.
