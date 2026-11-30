@@ -2,15 +2,17 @@ class_name DebugPane
 extends VBoxContainer
 ## The debug part of the Settings menu: make things happen, and set the money and date.
 ## Each event button names the event it forces in its "event_kind" metadata (at the bottom
-## of the Inspector). The web game's fish splash joins in Phase 4, and its test record
-## screens in Phase 6, when there's something for them to show.
+## of the Inspector). A fish splash is only for show, so that one is a signal to the lake view.
+## The web game's test record screens join in Phase 6, when there's a screen for them to show.
 
 signal back_requested
 signal hide_requested
+signal fish_splash_requested
 signal message(text: String)
 
 @onready var back_button: Button = %BackButton
 @onready var event_buttons: GridContainer = %EventButtons
+@onready var fish_splash_button: Button = %FishSplash
 @onready var money_edit: LineEdit = %MoneyEdit
 @onready var set_money_button: Button = %SetMoneyButton
 @onready var season_buttons: HBoxContainer = %SeasonButtons
@@ -25,7 +27,10 @@ func _ready() -> void:
 	back_button.pressed.connect(back_requested.emit)
 	hide_button.pressed.connect(hide_requested.emit)
 	for button: Button in event_buttons.get_children():
+		if not button.has_meta("event_kind"):
+			continue
 		button.pressed.connect(_force_event.bind(button))
+	fish_splash_button.pressed.connect(_ask_for_splash)
 	set_money_button.pressed.connect(_set_money)
 	money_edit.text_submitted.connect(_set_money.unbind(1))
 	set_date_button.pressed.connect(_set_date)
@@ -45,6 +50,15 @@ func fill_in() -> void:
 func _force_event(button: Button) -> void:
 	Game.simulation.debug_event(button.get_meta("event_kind"))
 	Game.save_game()
+	_say_when(button)
+
+
+func _ask_for_splash() -> void:
+	fish_splash_requested.emit()
+	_say_when(fish_splash_button)
+
+
+func _say_when(button: Button) -> void:
 	message.emit("%s: happens when you close this menu" % button.text)
 
 

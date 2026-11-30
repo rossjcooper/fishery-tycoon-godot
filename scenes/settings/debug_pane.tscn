@@ -96,6 +96,14 @@ theme_type_variation = &"TileButton"
 text = "Tree on fence"
 metadata/event_kind = "tree"
 
+[node name="FishSplash" type="Button" parent="EventsTile/Rows/EventButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+theme_type_variation = &"TileButton"
+text = "Fish splash"
+
 [node name="MoneyTile" type="PanelContainer" parent="."]
 layout_mode = 2
 theme_type_variation = &"TilePanel"

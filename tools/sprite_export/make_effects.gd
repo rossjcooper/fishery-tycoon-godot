@@ -14,6 +14,7 @@ func _initialize() -> void:
 	var frame_names: Array[String] = ["glow", "light_core"]
 	for k in RIPPLE_FRAMES:
 		frame_names.append("ripple_%d" % k)
+	frame_names.append("drop")
 	var image := Image.create_empty(CELL * frame_names.size(), CELL, false, Image.FORMAT_RGBA8)
 	image.fill(Color(1, 1, 1, 0))   # white, so faded edges don't darken
 	var frames := {}
@@ -27,7 +28,7 @@ func _initialize() -> void:
 	var meta := {
 		"image": "effects.png", "scale": PIXELS_PER_GAME_PIXEL, "cell_width": CELL, "cell_height": CELL,
 		"anchor_x": CELL / 2, "anchor_y": CELL / 2, "columns": frame_names.size(),
-		"note": "White, tinted in game. glow: a soft light 26 game pixels in radius (bivvies, bite alarms). light_core: the bright middle of a bite alarm light. ripple_<0-8>: a spreading ring on the water, smallest first. Anchor = the middle.",
+		"note": "White, tinted in game. glow: a soft light 26 game pixels in radius (bivvies, bite alarms). light_core: the bright middle of a bite alarm light. ripple_<0-8>: a spreading ring on the water, smallest first. drop: a drop of water, 2 game pixels in radius. Anchor = the middle.",
 		"frames": frames,
 	}
 	var file := FileAccess.open("res://assets/sprites/effects.json", FileAccess.WRITE)
@@ -42,6 +43,8 @@ func _alpha(frame_name: String, point: Vector2) -> float:
 			return clampf(1.0 - point.length() / GLOW_RADIUS, 0.0, 1.0)
 		"light_core":
 			return clampf((0.55 - point.length()) * PIXELS_PER_GAME_PIXEL + 0.5, 0.0, 1.0)
+		"drop":
+			return clampf((2.0 - point.length()) * PIXELS_PER_GAME_PIXEL + 0.5, 0.0, 1.0)
 	# A ring half as tall as it is wide, 1 game pixel thick, growing from 2 to 11.
 	var radius := 2.0 + 9.0 * frame_name.get_slice("_", 1).to_int() / (RIPPLE_FRAMES - 1)
 	var length := Vector2(point.x, point.y * 2.0).length()

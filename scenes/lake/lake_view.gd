@@ -6,11 +6,13 @@ extends Node2D
 ##
 ## Layers (children, drawn in this order):
 ##   Water        water tiles
+##   FishShadows  fish swimming under the surface (LakeFishShadows)
 ##   Ripples      rings on the water (LakeRipples)
 ##   Terrain      reeds, then land tiles, back to front
 ##   Aerators     sit on the water, above the land tiles like in the web game
 ##   Objects      trees, hut, fence, cars, swims, bivvies. y_sort_enabled makes Godot
 ##                draw them in order of their y position, which gives the right overlap.
+##   Leaps        fish leaping, and their splashes (LakeLeaps)
 ##   PopUps       messages that float up from swims (LakePopUps)
 ##
 ## Static things (tiles, trees) only change texture when the season or snow changes.
@@ -40,10 +42,12 @@ var object_sheet := SpriteSheet.load_sheet("lake_objects")
 var effects_sheet := SpriteSheet.load_sheet("effects")
 
 var water_layer := Node2D.new()
+var fish_shadows := LakeFishShadows.new()
 var ripples := LakeRipples.new()
 var terrain_layer := Node2D.new()
 var aerator_layer := Node2D.new()
 var object_layer := Node2D.new()
+var leaps := LakeLeaps.new()
 var pop_ups := LakePopUps.new()
 var dynamic_objects: Array[Node] = []
 
@@ -69,7 +73,11 @@ func _ready() -> void:
 	object_layer.y_sort_enabled = true
 	pop_ups.name = "PopUps"
 	pop_ups.ripples = ripples
-	for layer: Node2D in [water_layer, ripples, terrain_layer, aerator_layer, object_layer, pop_ups]:
+	fish_shadows.name = "FishShadows"
+	leaps.name = "Leaps"
+	leaps.ripples = ripples
+	leaps.fish_shadows = fish_shadows
+	for layer: Node2D in [water_layer, fish_shadows, ripples, terrain_layer, aerator_layer, fish_shadows.gasp_layer, object_layer, leaps, pop_ups]:
 		add_child(layer)
 	Events.fish_caught.connect(_on_fish_caught)
 	Game.game_started.connect(_build_map)
@@ -98,6 +106,8 @@ func _build_map() -> void:
 		for child in layer.get_children():
 			child.queue_free()
 	ripples.clear()
+	leaps.clear()
+	fish_shadows.start_lake()
 	_bites.clear()
 	_bite_lights.clear()
 	_land_tile_sprites.clear()

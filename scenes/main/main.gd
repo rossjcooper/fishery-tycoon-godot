@@ -3,6 +3,7 @@ extends Node2D
 ## A CanvasLayer draws its children in screen space, so the HUD doesn't move or zoom
 ## with the camera. This script joins the pieces up: they send signals, it decides what opens.
 
+@onready var lake_view: LakeView = $LakeView
 @onready var header: HudHeader = $Hud/Header
 @onready var bottom_bar: HudBottomBar = $Hud/BottomBar
 @onready var title_screen: TitleScreen = $Hud/TitleScreen
@@ -20,6 +21,7 @@ func _ready() -> void:
 	bottom_bar.screen_requested.connect(_open_screen)
 	rename_lake_dialog.lake_renamed.connect(func(new_name: String) -> void: toast.show_message("Renamed to %s" % new_name))
 	rename_lake_dialog.rename_refused.connect(toast.show_message)
+	settings_menu.debug_pane.fish_splash_requested.connect(lake_view.leaps.leap_soon)
 	settings_menu.message.connect(toast.show_message)
 	# The text screen from Phase 1 is still the only way to build and take bookings. It goes
 	# when the real screens arrive, and only shows when the debug menu is on.

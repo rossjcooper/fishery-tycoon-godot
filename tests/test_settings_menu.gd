@@ -66,6 +66,7 @@ func _test_every_event_button() -> void:
 		"TipOff": _events.poacher_tip_off, "Tree": _events.tree_fell_on_fence,
 	}
 	var buttons: Array = _menu.debug_pane.event_buttons.get_children()
+	buttons.erase(_menu.debug_pane.fish_splash_button)   # only for show: see test_lake_view.gd
 	_check("every event button is tested", buttons.size() == expected.size())
 	for button: Button in buttons:
 		_game.simulation.new_game(1)

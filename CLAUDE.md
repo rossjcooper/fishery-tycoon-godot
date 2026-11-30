@@ -53,7 +53,7 @@ The conversion plan is the doc "Fishery Tycoon: Godot conversion guide" (10 phas
 - Tests must set `Game.save_path` (and `Settings.path`) to test files: closing the title screen turns autosave on.
 
 ## The lake
-- `LakeView` draws the map and what's on it, `LakePopUps` the messages over swims, `LakeRipples` rings on the water,
+- `LakeView` draws the map and what's on it, `LakeFishShadows` the fish, `LakeLeaps` leaps and splashes, `LakePopUps` the messages over swims, `LakeRipples` rings on the water,
   `LakeLight` night, dawn, weather and bivvy glow. Canvas layers: map 0, light 2, glow 3, HUD 10.
 - `LakeView` throws away and redraws swims, anglers and cars when anything about them changes, so anything that must
   last longer (a bite) is kept by angler id, not on the node.

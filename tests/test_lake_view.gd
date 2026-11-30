@@ -1,5 +1,5 @@
 extends SceneTree
-## Tests for what happens on the lake: bite alarms, pop-ups, ripples and light. Run from the project folder:
+## Tests for what happens on the lake: fish shadows, leaps, bite alarms, pop-ups, ripples and light. Run from the project folder:
 ##   godot --headless --script res://tests/test_lake_view.gd
 ## Prints each test and exits with code 1 if any fail.
 
@@ -27,6 +27,10 @@ func _initialize() -> void:
 	_add_anglers()
 	await process_frame
 	await process_frame
+	_test_fish_shadows()
+	_test_swimming()
+	_test_gasping()
+	_test_leaps()
 	await _test_bite_alarms()
 	_test_pop_ups()
 	_test_light()
@@ -62,6 +66,123 @@ func _catch(peg: int, fish_name: String = "", is_notable_record: bool = false) -
 	_events.fish_caught.emit(record, _game.simulation.state.anglers[peg - 1], null, is_notable_record, false)
 	if is_notable_record:
 		_events.record_broken.emit(record, null, null)
+
+
+func _test_fish_shadows() -> void:
+	var shadows: Node2D = _view.fish_shadows
+	var state: GameState = _game.simulation.state
+	var wanted: Dictionary = shadows._choose_fish()
+	_check("as many shadows as the stock calls for", shadows._shadows.size() == wanted.size() and wanted.size() > 0, "%d of %d" % [shadows._shadows.size(), wanted.size()])
+	var single_fish := wanted.keys().filter(func(shadow_name: String) -> bool: return shadow_name.begins_with("fish"))
+	_check("up to 14 single fish", single_fish.size() == mini(14, ceili(state.fish.size() * 0.6)), str(single_fish.size()))
+	_check("up to 12 from shoals", wanted.size() - single_fish.size() <= 12)
+	for species: String in GameDefs.SPECIES:
+		_check("there's a %s sprite" % species, SpriteSheet.load_sheet("fish_shadows").has_frame("shadow_%s_8" % species))
+	# A well-stocked lake shows the same 14 each time it looks.
+	var first_fish: Fish = state.fish[0]
+	for extra in 30:
+		var fish := Fish.new()
+		fish.id = 9000 + extra
+		fish.weight_lb = first_fish.weight_lb
+		state.fish.append(fish)
+	var full: Dictionary = shadows._choose_fish()
+	var full_single := full.keys().filter(func(shadow_name: String) -> bool: return shadow_name.begins_with("fish"))
+	_check("never more than 14 single fish", full_single.size() == 14, str(full_single.size()))
+	_check("always the same ones", shadows._choose_fish().keys() == full.keys())
+	state.fish.resize(state.fish.size() - 30)
+	# One fish goes: the others stay where they are.
+	var before := {}
+	for shadow_name: String in shadows._shadows:
+		before[shadow_name] = shadows._shadows[shadow_name].grid_position
+	var gone: Fish = state.fish.filter(func(fish: Fish) -> bool: return wanted.has("fish %d" % fish.id))[0]
+	state.fish.erase(gone)
+	shadows._match_stock()
+	var kept: Array = before.keys().filter(func(shadow_name: String) -> bool: return shadows._shadows.has(shadow_name))
+	var moved := kept.filter(func(shadow_name: String) -> bool: return shadows._shadows[shadow_name].grid_position != before[shadow_name])
+	_check("a lost fish's shadow goes", not shadows._shadows.has("fish %d" % gone.id))
+	_check("and the rest don't jump", kept.size() >= before.size() - 2 and moved.is_empty(), "%d kept, %d moved" % [kept.size(), moved.size()])
+	state.fish.append(gone)
+	shadows._match_stock()
+	var shadow: FishShadow = shadows._shadows["fish %d" % gone.id]
+	var small := shadow.length_in_tiles
+	gone.weight_lb += 10.0
+	shadows._match_stock()
+	_check("a bigger fish has a bigger shadow", is_equal_approx(shadow.length_in_tiles, small + 6.0 / 36.0))
+
+
+func _test_swimming() -> void:
+	var shadows: Node2D = _view.fish_shadows
+	var strays := 0
+	for step in 600:
+		shadows._swim(0.1)
+		for shadow: FishShadow in shadows._shadows.values():
+			if not Rect2(0, 0, GameDefs.MAP_SIZE, GameDefs.MAP_SIZE).has_point(shadow.grid_position):
+				strays += 1
+	_check("a minute's swimming stays on the map", strays == 0)
+	var shadow: FishShadow = shadows._shadows.values()[0]
+	shadow.grid_position = Vector2(10, 10)
+	shadow.target = Vector2(12, 10)
+	shadow.heading = 0.0
+	shadow.swim(0.1, 1.0)
+	var warm := shadow.grid_position.x - 10.0
+	shadow.grid_position = Vector2(10, 10)
+	shadow.swim(0.1, 0.0)
+	var cold := shadow.grid_position.x - 10.0
+	_check("fish swim towards their target, faster in warm water", warm > cold and cold > 0.0, "%s, %s" % [warm, cold])
+	shadow.heading = 0.0
+	shadow.show_in_water(5.0)
+	var nose := shadow.transform * Vector2(64, 0)
+	_check("the shadow lies along the grid", is_equal_approx((nose - shadow.position).angle(), Vector2(32, 16).angle()))
+	_check("and is as long as it should be", is_equal_approx((nose - shadow.position).length(), Vector2(32, 16).length() * shadow.length_in_tiles))
+	_check("deeper fish are fainter", is_equal_approx(shadow.modulate.a, 0.43))
+	var targets := range(50).map(func(_i: int) -> Vector2: return shadows._pick_target(Vector2(13, 12), 0.0))
+	var shallow := targets.filter(func(target: Vector2) -> bool: return _game.simulation.tile(roundi(target.x), roundi(target.y)).depth <= 6.0)
+	_check("fish stay deep in the cold", shallow.is_empty(), str(shallow))
+	_game.speed = 0
+	var position_before := shadow.grid_position
+	shadows._process(0.1)
+	_check("fish stop when the game's paused", shadow.grid_position == position_before)
+	_game.speed = 1
+
+
+func _test_gasping() -> void:
+	var shadows: Node2D = _view.fish_shadows
+	var gasps: Array = shadows._gasps.values()
+	_check("no gasping to start with", gasps.all(func(gasp: Sprite2D) -> bool: return not gasp.visible))
+	_game.simulation.state.water.oxygen = 3.9
+	shadows._show_gasps()
+	_check("every fish gasps when oxygen's low", gasps.size() == shadows._shadows.size() and gasps.all(func(gasp: Sprite2D) -> bool: return gasp.visible))
+	_game.simulation.state.water.oxygen = 8.0
+	shadows._show_gasps()
+
+
+func _test_leaps() -> void:
+	var leaps: Node2D = _view.leaps
+	var rate: GDScript = load("res://scenes/lake/lake_leaps.gd")
+	_check("leaps every 25 to 80 seconds in warm water", rate.seconds_between_leaps(0.0, 15.0, 12.0) == 25.0 and rate.seconds_between_leaps(1.0, 15.0, 12.0) == 80.0)
+	_check("less often in the cold", is_equal_approx(rate.seconds_between_leaps(0.0, 5.0, 12.0), 125.0))
+	_check("more often at dusk", is_equal_approx(rate.seconds_between_leaps(0.0, 15.0, 19.0), 15.625))
+	leaps.clear()
+	_view.ripples.clear()
+	_main.get_node("Hud/SettingsMenu").debug_pane.fish_splash_button.pressed.emit()
+	_game.speed = 0
+	leaps._process(0.01)
+	_check("the debug splash waits while paused", leaps._leaps.is_empty())
+	_game.speed = 1
+	leaps._process(0.01)
+	_check("then a fish leaps", leaps._leaps.size() == 1 and leaps._drops.size() == 4 and _view.ripples._ages.size() == 1)
+	var leap: Dictionary = leaps._leaps[0]
+	var sprite: Sprite2D = leap.sprite
+	leaps._move_leaps(0.425)
+	var water_level := LakeGeometry.grid_to_world(leap.from.x, leap.from.y).lerp(LakeGeometry.grid_to_world(leap.to.x, leap.to.y), 0.5).y + 2.0
+	_check("clear of the water half way", is_equal_approx(water_level - sprite.position.y, 30.0 if leap.is_big else 22.0), str(water_level - sprite.position.y))
+	_check("at its proper size", sprite.scale.abs().is_equal_approx(Vector2(0.5, 0.5)), str(sprite.scale))
+	var is_big: bool = leap.is_big
+	leaps._move_leaps(0.43)
+	_check("and lands with a splash", leaps._leaps.is_empty() and leaps._drops.size() == 4 + (14 if is_big else 9) and _view.ripples._ages.size() == 4)
+	for step in 20:
+		leaps._move_drops(0.1)
+	_check("the drops fall back", leaps._drops.is_empty())
 
 
 func _test_bite_alarms() -> void:
