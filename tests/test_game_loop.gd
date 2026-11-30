@@ -171,6 +171,17 @@ func _test_settings() -> void:
 	_settings.pause_while_menus_open = true
 	_settings.load_settings()
 	_check("changed settings are kept", _settings.pause_while_menus_open)
+	_check("music is on at half volume to start with", _settings.is_music_on and _settings.music_volume == 0.5)
+	_settings.is_music_on = false
+	_settings.music_volume = 0.25
+	var music_bus := AudioServer.get_bus_index(&"Music")
+	_check("music settings reach the bus", AudioServer.is_bus_mute(music_bus) and is_equal_approx(AudioServer.get_bus_volume_linear(music_bus), 0.25))
+	_settings.is_music_on = true
+	_settings.music_volume = 3.0
+	_check("volume is limited", _settings.music_volume == 1.0 and not AudioServer.is_bus_mute(music_bus))
+	_settings.is_music_on = false
+	_settings.load_settings()
+	_check("music settings are kept", not _settings.is_music_on and _settings.music_volume == 1.0)
 
 
 func _check(test_name: String, passed: bool, details: String = "") -> void:

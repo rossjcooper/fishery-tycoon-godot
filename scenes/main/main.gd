@@ -5,6 +5,7 @@ extends Node2D
 
 @onready var header: HudHeader = $Hud/Header
 @onready var bottom_bar: HudBottomBar = $Hud/BottomBar
+@onready var title_screen: TitleScreen = $Hud/TitleScreen
 @onready var toast: Toast = $Hud/Toast
 @onready var rename_lake_dialog: RenameLakeDialog = $Hud/RenameLakeDialog
 @onready var sim_debug: Control = $Hud/SimDebug
@@ -12,7 +13,7 @@ extends Node2D
 
 
 func _ready() -> void:
-	Game.autosave_enabled = true
+	title_screen.new_game_started.connect(toast.show_message.bind("New game started"))
 	header.rename_requested.connect(rename_lake_dialog.open)
 	header.lake_screen_requested.connect(_open_screen.bind("Lake"))
 	bottom_bar.screen_requested.connect(_open_screen)

@@ -7,6 +7,8 @@ extends Node
 
 signal changed
 
+const DEFAULT_MUSIC_VOLUME := 0.5
+
 var path := "user://settings.cfg"
 
 ## Stops time while a menu is open.
@@ -15,6 +17,23 @@ var pause_while_menus_open := true:
 		if value == pause_while_menus_open:
 			return
 		pause_while_menus_open = value
+		_on_setting_changed()
+
+## Music, on the title screen.
+var is_music_on := true:
+	set(value):
+		if value == is_music_on:
+			return
+		is_music_on = value
+		_on_setting_changed()
+
+## 0 silent to 1 full.
+var music_volume := DEFAULT_MUSIC_VOLUME:
+	set(value):
+		var limited := clampf(value, 0.0, 1.0)
+		if limited == music_volume:
+			return
+		music_volume = limited
 		_on_setting_changed()
 
 var _is_loading := false
@@ -32,6 +51,8 @@ func load_settings() -> void:
 	# The last argument is the default, used when the file or the setting isn't there.
 	_is_loading = true
 	pause_while_menus_open = bool(file.get_value("game", "pause_while_menus_open", true))
+	is_music_on = bool(file.get_value("sound", "music_on", true))
+	music_volume = float(file.get_value("sound", "music_volume", DEFAULT_MUSIC_VOLUME))
 	_is_loading = false
 	changed.emit()
 
@@ -39,6 +60,8 @@ func load_settings() -> void:
 func save_settings() -> void:
 	var file := ConfigFile.new()
 	file.set_value("game", "pause_while_menus_open", pause_while_menus_open)
+	file.set_value("sound", "music_on", is_music_on)
+	file.set_value("sound", "music_volume", music_volume)
 	var error := file.save(path)
 	if error != OK:
 		push_warning("Couldn't save the settings: %s" % error_string(error))

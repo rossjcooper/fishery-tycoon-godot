@@ -14,10 +14,12 @@ func _initialize() -> void:
 	await process_frame
 	_game = root.get_node("Game")
 	_game.set_process(false)   # The tests move time themselves.
+	_game.save_path = "user://no_such_folder/never_saved.json"   # never the player's save
 	_game.simulation.new_game(1)
 	_main = load("res://scenes/main/main.tscn").instantiate()
 	root.add_child(_main)
-	_game.autosave_enabled = false   # main.gd turns it on
+	_main.get_node("Hud/TitleScreen").close()
+	_game.autosave_enabled = false   # closing the title turns it on
 	await process_frame
 	_test_clock_and_date()
 	_test_weather_icons()

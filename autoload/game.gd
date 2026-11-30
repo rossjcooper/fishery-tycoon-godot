@@ -28,9 +28,13 @@ var speed := 1:
 ## An open menu (or the title or record screen) is stopping time, whatever the speed.
 var is_paused_by_menu := false
 
-## Off until the game screen turns it on, so tools and tests run with --script never
-## touch the player's save.
+## A saved game was loaded at start-up, so there's something for Continue to continue.
+var has_saved_game := false
+
+## Off until the player leaves the title screen, so an unwanted new game is never saved,
+## and tools and tests run with --script never touch the player's save.
 var autosave_enabled := false
+var save_path := SaveGame.PATH         ## Tests point this somewhere else.
 
 var _open_menus: Array[Node] = []
 var _always_pausing_menus: Array[Node] = []
@@ -39,7 +43,8 @@ var _last_saved_text := ""
 
 
 func _ready() -> void:
-	if not _load_saved_game():
+	has_saved_game = _load_saved_game()
+	if not has_saved_game:
 		simulation.new_game()
 	Settings.changed.connect(_update_menu_pause)
 	Events.raid_started.connect(func(_raid: PoachingRaid) -> void: _slow_to_normal_speed())
@@ -81,7 +86,7 @@ func advance_time(game_minutes: float) -> void:
 
 func new_game() -> void:
 	simulation.new_game()
-	simulation.state.speed = speed
+	speed = 1
 	game_started.emit()
 	time_advanced.emit()
 
@@ -133,7 +138,7 @@ func save_game() -> void:
 	var text := SaveGame.to_text(simulation.state)
 	if text == _last_saved_text:
 		return
-	var error := SaveGame.write_text(text)
+	var error := SaveGame.write_text(text, save_path)
 	if error == OK:
 		_last_saved_text = text
 	else:
@@ -141,9 +146,9 @@ func save_game() -> void:
 
 
 func _load_saved_game() -> bool:
-	if not SaveGame.exists():
+	if not SaveGame.exists(save_path):
 		return false
-	var result := SaveGame.read()
+	var result := SaveGame.read(save_path)
 	if not result.ok:
 		push_warning("Couldn't load the saved game: %s" % result.why)
 		return false
