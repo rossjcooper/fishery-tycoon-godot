@@ -25,11 +25,21 @@ The conversion plan is the doc "Fishery Tycoon: Godot conversion guide" (10 phas
   - `rules/`: `FishRules`, `AnglerRules`, `LakeRules`, `ThreatRules`, `MapGenerator`.
   - `state/`: plain data classes; `GameState` is one saved game.
   - `data/game_defs.gd` (`GameDefs`): the fixed tables (species, packs, feed, weather, prices).
+  - `save/`: `SaveGame` (JSON text and files), `SaveCodec` (GameState to and from plain data, with the web
+    game's field names), `SaveMigrations` (v1 to v7 from the web game, v8 is the first Godot format).
   - `core/`: `SeededRandom` (the web game's mulberry32 `rng()`), `JsCompat` (JavaScript rounding, toFixed,
     stable sort, hypot), `TextFormat` (money, lb/oz, fish names).
-- `autoload/`: `Game` (owns the Simulation, runs time each frame, emits `sim_event`) and `Sound`.
+- `autoload/`: `Game` (owns the Simulation, runs time each frame, loads and autosaves, emits `sim_event`) and `Sound`.
 - `scenes/`: screens. `sim_debug/` is a temporary text screen for watching the sim.
-- `tools/`: `balance_sim.gd` and the parity test.
+- `tools/`: `balance_sim.gd`, the parity test and `save_fixtures/` (makes the old saves in `tests/saves/`).
+- `tests/`: `test_saves.gd`.
+
+## Saves
+- A new field in a state class needs adding to both its encode and decode in `SaveCodec`. If old saves need
+  more than a default value, raise `GameState.SAVE_VERSION` and add a step to `SaveMigrations`.
+- Run `godot --headless --script res://tests/test_saves.gd` after any change to saves or state classes.
+- Adding `reload` to the parity test saves and reloads the Godot game every day, so it catches fields that
+  aren't saved: `tools/parity/run_parity.sh ../fishery-tycoon/index.html mixed 4 1 reload`
 
 ## Matching the web game exactly
 The sim is a line-for-line port and matches the web sim number for number. Keep it that way:
@@ -40,6 +50,6 @@ The sim is a line-for-line port and matches the web sim number for number. Keep 
   the sim (it's 32-bit). Watch integer division (`5 / 2` is 2 in GDScript).
 - Run the parity test after any sim change:
   `GODOT=/path/to/godot tools/parity/run_parity.sh ../fishery-tycoon/index.html mixed 4 1`
-  (policies: tend, stock, mixed, tendAer, accept, neglect). It must print MATCH.
+  (policies: tend, stock, mixed, tendAer, accept, neglect). It must print MATCH. Needs a recent Node (`nvm use 24`).
 - Balance: `godot --headless --script res://tools/balance_sim.gd -- tend 4 1` prints the same report as
   `node tools/balance-sim.js index.html tend 4 1` in the web repo.

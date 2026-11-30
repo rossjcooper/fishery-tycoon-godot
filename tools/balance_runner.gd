@@ -7,8 +7,9 @@ const SEASON_SHORT_NAMES: Array[String] = ["Sp", "Su", "Au", "Wi"]
 
 
 ## Returns the season-by-season report as text, or (with daily_snapshots) one JSON
-## line per day for the parity test.
-static func run(policy: String, years: int, stock_seed: int, daily_snapshots: bool) -> String:
+## line per day for the parity test. reload_daily saves and reloads the game after
+## every day, to check that a save loses nothing.
+static func run(policy: String, years: int, stock_seed: int, daily_snapshots: bool, reload_daily: bool = false) -> String:
 	var sim := Simulation.new()
 	sim.new_game(stock_seed)
 	var state := sim.state
@@ -54,6 +55,9 @@ static func run(policy: String, years: int, stock_seed: int, daily_snapshots: bo
 				sim.lake_rules.buy_aerator()
 		if policy == "neglect" and day == 0:
 			state.feed_level = 0
+		if reload_daily:
+			sim.load_state(SaveGame.from_text(SaveGame.to_text(state)).state)
+			state = sim.state
 		if daily_snapshots:
 			lines.append(JSON.stringify(snapshot(sim), "", false, true))
 		elif (day + 1) % 30 == 0:

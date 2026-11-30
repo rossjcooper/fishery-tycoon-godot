@@ -2,9 +2,9 @@ class_name GameState
 extends RefCounted
 ## Everything that makes up one saved game. Pure data: the rules that change it
 ## live in sim/rules/. Field-by-field this matches the web game's save (v7), with
-## descriptive names; the save code (Phase 3) maps between the two.
+## descriptive names; SaveCodec maps between the two.
 
-const SAVE_VERSION := 7
+const SAVE_VERSION := 8               ## 1 to 7 are the web game's; see SaveMigrations.
 
 # --- Time and money ---------------------------------------------------------------
 var map_seed: int = GameDefs.MAP_SEED

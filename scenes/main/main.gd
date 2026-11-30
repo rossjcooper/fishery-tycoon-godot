@@ -13,6 +13,7 @@ var _speed_buttons: Array[Button] = []
 
 
 func _ready() -> void:
+	Game.autosave_enabled = true
 	for speed in Game.SPEEDS:
 		var button := _add_bar_button("Pause" if speed == 0 else "%d×" % speed)
 		button.toggle_mode = true

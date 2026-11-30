@@ -4,10 +4,9 @@
 // Usage: node web_snapshot.js <path to web index.html> <policy> <years> <stock seed>
 // Same policies as tools/balance_runner.gd, including "mixed" (stock + every other species).
 const fs = require('fs');
+const { loadWebGame, snapshot } = require('./web_sim');
 const [file, policy = 'tend', years = '2', seedArg = '1'] = process.argv.slice(2);
-const src = fs.readFileSync(file, 'utf8');
-const start = src.indexOf('<script>') + 8, end = src.indexOf('/* ================= VIEW');
-const Sim = new Function('document', 'localStorage', 'window', src.slice(start, end) + '\nreturn Sim;}')({ getElementById: () => null }, { getItem: () => null, setItem: () => {} }, {});
+const { Sim } = loadWebGame(fs.readFileSync(file, 'utf8'));
 
 Sim.s = Sim.fresh(); Sim.s.stockSeed = +seedArg; Sim.initStock(Sim.s); Sim.gen(Sim.s.seed);
 const s = Sim.s;
@@ -27,14 +26,6 @@ for (let d = 0; d < +years * 120; d++) {
     if (policy === 'tendAer' && s.aer.n < 1 && s.money > 600) Sim.buyAer();
   }
   if (policy === 'neglect' && d === 0) s.feed = 0;
-  out.push(JSON.stringify({
-    day: s.day, money: s.money, rep: s.rep,
-    fish: s.fish.map(f => [f.id, f.sp, f.lb, f.health, f.wary || 0, f.name]),
-    shoals: s.shoals.map(g => [g.id, g.sp, g.n, g.lb]),
-    anglers: s.anglers.length, bookings: s.bookings.length, requests: s.requests.length,
-    inbox: s.inbox.length, reviews: s.reviews.length,
-    oxygen: s.water.do, algae: s.water.algae, fence: s.fence.reduce((a, v) => a + v, 0),
-    record: s.records.big ? s.records.big.lb : 0, otter: s.otter.state, nextAngler: s.nextAngler,
-  }));
+  out.push(JSON.stringify(snapshot(Sim)));
 }
 console.log(out.join('\n'));

@@ -41,11 +41,29 @@ func new_game(stock_seed: int = -1) -> void:
 	state = GameState.new()
 	state.stock_seed = stock_seed if stock_seed >= 0 else randi() % 2147483648
 	fish_rules.add_starting_stock()
-	var fence_random := SeededRandom.new(state.map_seed + 77)
-	for i in GameDefs.FENCE_SECTIONS:
-		state.fence.append(float(JsCompat.round_to_int(40.0 + fence_random.next_float() * 55.0)))
+	state.fence = starting_fence(state.map_seed)
 	generate_map()
 	lake_rules.place_starting_aerators(1)
+
+
+## Carries on from a saved game (see SaveGame).
+func load_state(saved_state: GameState) -> void:
+	state = saved_state
+	_queued_events.clear()
+	generate_map()
+	for swim in state.swims:
+		var swim_tile := tile(swim.tile.x, swim.tile.y)
+		if swim_tile != null:
+			swim_tile.tree = ""
+
+
+## How worn each fence section is when a lake is new.
+static func starting_fence(map_seed: int) -> Array[float]:
+	var random := SeededRandom.new(map_seed + 77)
+	var fence: Array[float] = []
+	for i in GameDefs.FENCE_SECTIONS:
+		fence.append(float(JsCompat.round_to_int(40.0 + random.next_float() * 55.0)))
+	return fence
 
 
 func generate_map() -> void:
