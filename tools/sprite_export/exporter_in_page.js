@@ -45,6 +45,7 @@ window.__exportSprites = function () {
     });
     sheets[name] = { png: cv.toDataURL('image/png'), meta, warnings: [] };
   }
+  window.__gear = { bobbins: [] };
   const s0 = Sim.s;
   Sim.s = JSON.parse(JSON.stringify(Sim.fresh())); Sim.s.min = 12 * 60; Sim.s.anglers = []; mode = 'look';
 
@@ -70,6 +71,11 @@ window.__exportSprites = function () {
   {
     const LOOKS = [[8, 0], [210, 1], [120, 2], [35, 3], [275, 4], [180, 0]]; // [jacket hue, hair index]
     const frames = [];
+    // What export_sprites.js left out of the drawing (see LEAVE_OUT), in sprite pixels from the anchor.
+    window.__gear = { bobbins: [] };
+    const inSpritePixels = point => point.map(n => n * S);
+    const movingGear = st => st === 'carp' ? { bite_alarm_lights: ledPositions(), bobbins: window.__gear.bobbins.map(inSpritePixels) }
+      : { rod_tip: [inSpritePixels(window.__gear.rod_tip)], float: [inSpritePixels(window.__gear.float)] };
     const ledPositions = () => { const G = swimGeo({ x: 0, y: 0 }), L = .4, [ux, uy] = unit(...iso(G.dx, G.dy)), sx = ux >= 0 ? 1 : -1;
       return [-.14, .14].map(v => { const [x, y] = isoE(...G.at(L * .82, v), EL + 1); return [(x + sx * .9) * S, (y - 6.5 + .4) * S]; }); };
     for (const [dn, dx, dy] of DIRS) {
@@ -80,14 +86,14 @@ window.__exportSprites = function () {
           ENV({ doy: season === 'winter' ? 20 : 200 }); setDir(dx, dy);
           Sim.s.anglers = [{ id: hair, peg: '', st, type: 'day', col: hue }];
           drawSwim({ x: 0, y: 0, peg: '' }); Sim.s.anglers = [];
-          return st === 'carp' ? { bite_alarm_lights: ledPositions() } : {};
+          return movingGear(st);
         } });
       });
       // Night anglers on a 24/48 hour ticket are inside their bivvy: just the platform and the rods.
-      frames.push({ name: `angler_carp_${dn}_in_bivvy`, draw: () => { ENV(); setDir(dx, dy); Sim.s.min = 23 * 60; Sim.s.anglers = [{ id: 0, peg: '', st: 'carp', type: 'h24', col: 0 }]; drawSwim({ x: 0, y: 0, peg: '' }); Sim.s.anglers = []; Sim.s.min = 12 * 60; return { bite_alarm_lights: ledPositions() }; } });
+      frames.push({ name: `angler_carp_${dn}_in_bivvy`, draw: () => { ENV(); setDir(dx, dy); Sim.s.min = 23 * 60; Sim.s.anglers = [{ id: 0, peg: '', st: 'carp', type: 'h24', col: 0 }]; drawSwim({ x: 0, y: 0, peg: '' }); Sim.s.anglers = []; Sim.s.min = 12 * 60; return movingGear('carp'); } });
     }
     sheet('swims_and_anglers', 8, frames,
-      'Swim platforms and seated anglers, for 8 directions (named by the screen direction the swim faces, toward the water). angler_<carp|float>_<dir>_<summer|winter>_<look 0-5> includes the platform; draw it instead of swim_<dir>. The peg number board is blank: Godot draws the number. Carp frames list the two bite alarm LED positions (sprite pixels from the cell corner) for the flashing light. Anchor = swim tile centre at water level.');
+      'Swim platforms and seated anglers, for 8 directions (named by the screen direction the swim faces, toward the water). angler_<carp|float>_<dir>_<summer|winter>_<look 0-5> includes the platform; draw it instead of swim_<dir>. The peg number board is blank: Godot draws the number. Carp frames list the two bite alarm LED positions for the flashing light and where the two bobbins hang from; float frames list the rod tip and the float. Those move, so they are left out of the sprites (all in sprite pixels from the anchor). Anchor = swim tile centre at water level.');
     const bivvies = [];
     for (const [dn, dx, dy] of DIRS) for (const [look, env, night] of [['day', {}, false], ['night', {}, true], ['snow', { snow: 1 }, false], ['snow_night', { snow: 1 }, true]])
       bivvies.push({ name: `bivvy_${dn}_${look}`, draw: () => { ENV(env); setDir(dx, dy); Sim.s.min = (night ? 23 : 12) * 60; drawBivvy({ x: 0, y: 0, peg: '' }, {}); Sim.s.min = 12 * 60; const G = swimGeo({ x: 0, y: 0 }), [tx, ty] = G.at(-.85, .18); return { grid_offset: [tx, ty] }; } });

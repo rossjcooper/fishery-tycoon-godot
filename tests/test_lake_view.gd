@@ -31,6 +31,9 @@ func _initialize() -> void:
 	_test_swimming()
 	_test_gasping()
 	_test_leaps()
+	_test_every_frame_lists_its_gear()
+	_test_weather()
+	_test_sparkles()
 	await _test_bite_alarms()
 	_test_pop_ups()
 	_test_light()
@@ -186,31 +189,100 @@ func _test_leaps() -> void:
 
 
 func _test_bite_alarms() -> void:
-	var lights: Dictionary = _view._bite_lights
+	var lights := {}
+	for angler_id: int in _view._gear:
+		if not _view._gear[angler_id].lights.is_empty():
+			lights[angler_id] = _view._gear[angler_id].lights
 	_check("carp anglers have two alarm lights, float anglers none", lights.has(1) and lights[1].size() == 2 and not lights.has(2) and lights.has(3))
 	_check("lights are off to start with", _lit_rods(1).is_empty())
 	_catch(1)
 	_catch(2)
-	_view._flash_bite_lights()
+	_view._show_bites()
 	var rod: int = _view._bites[1].rod
 	_check("a bite lights that rod", _lit_rods(1) == [rod], str(_lit_rods(1)))
 	_check("only that angler's", _lit_rods(3).is_empty() and not _view._bites.has(2))
-	_view._bites[1].started -= 110
-	_view._flash_bite_lights()
+	var gear: Node2D = _view._gear[1]
+	var resting: float = gear.bobbins[1 - rod].position.y
+	var hanging := func(which: int) -> float: return gear.bobbins[which].position.y - gear._bobbin_strings[which].position.y
+	_view._bites[1].started = Time.get_ticks_msec() - 1200
+	_view._show_bites()
+	_check("that rod's bobbin lifts", is_equal_approx(hanging.call(rod), 1.6), str(hanging.call(rod)))
+	_check("the other stays down", gear.bobbins[1 - rod].position.y == resting)
+	_view._bites[1].started = Time.get_ticks_msec() - 110
+	_view._show_bites()
 	_check("it flashes off", _lit_rods(1).is_empty())
 	_view._bites[1].started -= 110
 	_view._dynamic_key = ""   # something else changed, so the swims are drawn again
 	await process_frame
 	_view._bites[1].started = Time.get_ticks_msec() - 220
-	_view._flash_bite_lights()
+	_view._show_bites()
 	_check("and carries on when the swims are drawn again", _lit_rods(1) == [rod], str(_lit_rods(1)))
 	_view._bites[1].started -= 4500
-	_view._flash_bite_lights()
+	_view._show_bites()
 	_check("and stops", _lit_rods(1).is_empty() and _view._bites.is_empty())
+	gear = _view._gear[1]
+	_check("and the bobbin drops back", [0, 1].all(func(which: int) -> bool: return is_equal_approx(gear.bobbins[which].position.y - gear._bobbin_strings[which].position.y, 4.6)))
+	var float_gear: Node2D = _view._gear[2]
+	_check("float anglers have a float and no bobbins", float_gear.float_sprite != null and float_gear.bobbins.is_empty() and gear.float_sprite == null)
+	float_gear.show_float(0.0)
+	var first_height: float = float_gear.float_sprite.position.y
+	float_gear.show_float(0.4)
+	_check("which bobs a little", first_height != float_gear.float_sprite.position.y and absf(first_height - float_gear.float_sprite.position.y) <= 1.2)
+	_check("on the end of the line", (float_gear._float_line.position + float_gear._float_line.get_point_position(1)).is_equal_approx(float_gear.float_sprite.position - Vector2(0, 1)))
+
+
+func _test_every_frame_lists_its_gear() -> void:
+	var sheet := SpriteSheet.load_sheet("swims_and_anglers")
+	var missing: Array = sheet.frames.keys().filter(func(frame: String) -> bool:
+		if frame.begins_with("angler_carp"):
+			return sheet.frame_points(frame, "bobbins").size() != 2 or sheet.frame_points(frame, "bite_alarm_lights").size() != 2
+		if frame.begins_with("angler_float"):
+			return sheet.frame_points(frame, "float").size() != 1 or sheet.frame_points(frame, "rod_tip").size() != 1
+		return false)
+	_check("every angler frame says where the moving parts go", missing.is_empty(), str(missing))
+
+
+func _test_weather() -> void:
+	var weather_layer := _main.get_node("LakeWeather")
+	weather_layer.set_process(false)
+	var script: GDScript = load("res://scenes/lake/lake_weather.gd")
+	var report := WeatherReport.new()
+	var rain := 0
+	var snow := 1
+	var leaf := 2
+	_check("nothing on a dry summer's day", script.wanted_counts(report, 200) == {rain: 0, snow: 0, leaf: 0})
+	report.wetness = 0.8
+	report.wind = 0.5
+	_check("rain", script.wanted_counts(report, 200) == {rain: 136, snow: 0, leaf: 0})
+	report.is_snowing = true
+	_check("snow", script.wanted_counts(report, 20) == {rain: 0, snow: 104, leaf: 0})
+	_check("leaves in autumn", script.wanted_counts(report, 300)[leaf] == 21 and script.leaf_fall(261) == 0.0 and script.leaf_fall(272) == 0.5 and script.leaf_fall(340) == 0.0)
+	report.is_snowing = false
+	_view.ripples.clear()
+	for step in 100:
+		weather_layer.move_particles(0.1, report, script.wanted_counts(report, 300))
+	_check("as many as there should be", weather_layer.particles.size() == 136 + 21, str(weather_layer.particles.size()))
+	_check("rain rings the water", not _view.ripples._ages.is_empty())
+	var screen: Vector2 = _view.get_viewport_rect().size
+	var lost: Array = weather_layer.particles.filter(func(particle: RefCounted) -> bool: return particle.position.y > screen.y + 10.0 or particle.position.x < -120.0 or particle.position.x > screen.x + 120.0)
+	_check("all on or near the screen", lost.is_empty())
+	report.wetness = 0.0
+	for step in 300:
+		weather_layer.move_particles(0.1, report, script.wanted_counts(report, 200))
+	_check("and it clears up", weather_layer.particles.is_empty())
+	_check("under the night and the HUD", weather_layer.layer < _main.get_node("LakeLight").layer)
+	_view.ripples.clear()
+
+
+func _test_sparkles() -> void:
+	var glints: Array = _view.sparkles._sprites
+	_check("glints on some of the water", glints.size() > 20)
+	_view.sparkles._process(0.5)
+	_check("of the right brightness", glints.all(func(glint: Sprite2D) -> bool: return glint.modulate.a >= 0.059 and glint.modulate.a <= 0.281))
 
 
 func _lit_rods(angler_id: int) -> Array:
-	var lights: Array = _view._bite_lights[angler_id]
+	var lights: Array = _view._gear[angler_id].lights
 	return range(lights.size()).filter(func(rod: int) -> bool: return lights[rod].visible)
 
 
@@ -274,7 +346,7 @@ func _test_bivvy_glow() -> void:
 	await process_frame
 	await process_frame
 	_check("the overnight angler's bivvy glows at night", _view.bivvy_glow_positions.size() == 1 and glows.get_child_count() == 1)
-	_check("alarm lights work from the bivvy too", _view._bite_lights[3].size() == 2)
+	_check("alarm lights work from the bivvy too", _view._gear[3].lights.size() == 2)
 	_check("drawn over the dark, under the HUD", _main.get_node("LakeLight").layer < _main.get_node("LakeLight/GlowLayer").layer and _main.get_node("LakeLight/GlowLayer").layer < _main.get_node("Hud").layer)
 
 

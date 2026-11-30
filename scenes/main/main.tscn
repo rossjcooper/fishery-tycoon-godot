@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scenes/lake/lake_view.gd" id="2_lake"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/settings/settings_menu.tscn" id="10_settings"]
 [ext_resource type="PackedScene" path="res://scenes/lake/lake_light.tscn" id="11_light"]
 [ext_resource type="PackedScene" path="res://scenes/lake/poacher_marker.tscn" id="12_poacher"]
+[ext_resource type="Script" path="res://scenes/lake/lake_weather.gd" id="13_weather"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -21,6 +22,10 @@ script = ExtResource("2_lake")
 
 [node name="LakeCamera" type="Camera2D" parent="."]
 script = ExtResource("3_camera")
+
+[node name="LakeWeather" type="CanvasLayer" parent="." node_paths=PackedStringArray("lake_view")]
+script = ExtResource("13_weather")
+lake_view = NodePath("../LakeView")
 
 [node name="LakeLight" parent="." node_paths=PackedStringArray("lake_view") instance=ExtResource("11_light")]
 lake_view = NodePath("../LakeView")

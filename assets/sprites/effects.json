@@ -5,8 +5,8 @@
 	"cell_height": 112,
 	"anchor_x": 56,
 	"anchor_y": 56,
-	"columns": 14,
-	"note": "White, tinted in game. glow: a soft light 26 game pixels in radius (bivvies, bite alarms). light_core: the bright middle of a bite alarm light. ripple_<0-8>: a spreading ring on the water, smallest first. drop: a drop of water, 2 game pixels in radius. shadow: under a flying bird, 18 x 6 game pixels. ring: 24 game pixels in radius. Anchor = the middle.",
+	"columns": 19,
+	"note": "White, tinted in game. glow: a soft light 26 game pixels in radius (bivvies, bite alarms). light_core: the bright middle of a bite alarm light. ripple_<0-8>: a spreading ring on the water, smallest first. drop: a drop of water, 2 game pixels in radius. shadow: under a flying bird, 18 x 6 game pixels. ring: 24 game pixels in radius. bobbin, rain (18 long), leaf and sparkle: as named. float is in colour. Anchor = the middle (the waterline for float).",
 	"frames": {
 		"glow": {
 			"x": 0,
@@ -88,6 +88,36 @@
 		},
 		"ring": {
 			"x": 1456,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"bobbin": {
+			"x": 1568,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"float": {
+			"x": 1680,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"rain": {
+			"x": 1792,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"leaf": {
+			"x": 1904,
+			"y": 0,
+			"w": 112,
+			"h": 112
+		},
+		"sparkle": {
+			"x": 2016,
 			"y": 0,
 			"w": 112,
 			"h": 112

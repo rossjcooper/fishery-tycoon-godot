@@ -6,6 +6,7 @@ extends Node2D
 ##
 ## Layers (children, drawn in this order):
 ##   Water        water tiles
+##   Sparkles     glints on the water (LakeSparkles)
 ##   FishShadows  fish swimming under the surface (LakeFishShadows)
 ##   Ripples      rings on the water (LakeRipples)
 ##   Terrain      reeds, then land tiles, back to front
@@ -32,11 +33,6 @@ const ANGLER_LOOK_HUES: Array[int] = [8, 210, 120, 35, 275, 180]
 const CAR_PARKING_SPOTS: Array[Vector2] = [Vector2(0.2, 22.5), Vector2(1.3, 22.5), Vector2(2.4, 22.5), Vector2(3.5, 22.5), Vector2(0.2, 24.2), Vector2(1.3, 24.2), Vector2(2.4, 24.2), Vector2(3.5, 24.2), Vector2(0.2, 25.8), Vector2(1.3, 25.8), Vector2(2.4, 25.8), Vector2(3.5, 25.8)]
 const CAR_KINDS: Array[String] = ["van", "pickup", "estate", "hatch"]
 const CAR_COLOURS: Array[String] = ["red", "blue", "white", "black"]
-const BITE_MILLISECONDS := 4500
-const BITE_FLASH_MILLISECONDS := 110
-const BITE_LIGHT_COLOURS: Array[Color] = [Color("#e8432e"), Color("#3aa0ff")]   ## one per rod
-const BITE_GLOW_RADIUS := 3.2
-const GLOW_SPRITE_RADIUS := 26.0          ## of the effects sheet's glow, in game pixels
 
 var terrain_sheet := SpriteSheet.load_sheet("terrain")
 var tree_sheet := SpriteSheet.load_sheet("trees")
@@ -47,6 +43,7 @@ var object_sheet := SpriteSheet.load_sheet("lake_objects")
 var effects_sheet := SpriteSheet.load_sheet("effects")
 
 var water_layer := Node2D.new()
+var sparkles := LakeSparkles.new()
 var fish_shadows := LakeFishShadows.new()
 var ripples := LakeRipples.new()
 var terrain_layer := Node2D.new()
@@ -67,7 +64,7 @@ signal bivvy_glows_changed
 var _land_tile_sprites: Dictionary = {}   ## MapTile -> Sprite2D
 var _tree_sprites: Dictionary = {}        ## MapTile -> Sprite2D
 var _hut_sprite: Sprite2D
-var _bite_lights: Dictionary = {}         ## angler id -> the light nodes of their two rods
+var _gear: Dictionary = {}                ## angler id -> AnglerGear
 var _bites: Dictionary = {}               ## angler id -> {"started": milliseconds, "rod": 0 or 1}
 var _static_look_key := ""
 var _dynamic_key := ""
@@ -82,6 +79,7 @@ func _ready() -> void:
 	object_layer.y_sort_enabled = true
 	pop_ups.name = "PopUps"
 	pop_ups.ripples = ripples
+	sparkles.name = "Sparkles"
 	fish_shadows.name = "FishShadows"
 	leaps.name = "Leaps"
 	leaps.ripples = ripples
@@ -92,7 +90,7 @@ func _ready() -> void:
 	otter.name = "Otter"
 	security_layer.name = "Security"
 	poacher.name = "Poacher"
-	for layer: Node2D in [water_layer, fish_shadows, ripples, terrain_layer, aerator_layer, birds, otter, fish_shadows.gasp_layer, object_layer, leaps, birds.high_layer, security_layer, poacher, pop_ups]:
+	for layer: Node2D in [water_layer, sparkles, fish_shadows, ripples, terrain_layer, aerator_layer, birds, otter, fish_shadows.gasp_layer, object_layer, leaps, birds.high_layer, security_layer, poacher, pop_ups]:
 		add_child(layer)
 	Events.fish_caught.connect(_on_fish_caught)
 	Game.game_started.connect(_build_map)
@@ -110,7 +108,9 @@ func _process(_delta: float) -> void:
 	if dynamic_key != _dynamic_key:
 		_dynamic_key = dynamic_key
 		_rebuild_dynamic_objects(sim, look)
-	_flash_bite_lights()
+	_show_bites()
+	for gear: AnglerGear in _gear.values():
+		gear.show_float(Time.get_ticks_msec() / 1000.0)
 
 
 # --- The map that doesn't move ------------------------------------------------------------
@@ -122,11 +122,12 @@ func _build_map() -> void:
 			child.queue_free()
 	ripples.clear()
 	leaps.clear()
+	sparkles.start_lake()
 	fish_shadows.start_lake()
 	birds.start_lake()
 	otter.start_lake()
 	_bites.clear()
-	_bite_lights.clear()
+	_gear.clear()
 	_land_tile_sprites.clear()
 	_tree_sprites.clear()
 	dynamic_objects.clear()
@@ -204,7 +205,7 @@ func _rebuild_dynamic_objects(sim: Simulation, look: LakeLook) -> void:
 	for node in dynamic_objects:
 		node.queue_free()
 	dynamic_objects.clear()
-	_bite_lights.clear()
+	_gear.clear()
 	bivvy_glow_positions.clear()
 	_add_fence(sim)
 	_add_aerators(sim)
@@ -325,8 +326,12 @@ func _add_swim(sim: Simulation, swim: Swim, look: LakeLook) -> void:
 	var swim_position := LakeGeometry.grid_to_world(swim.tile.x, swim.tile.y)
 	var swim_node := _add_sorted(swim_sheet.make_sprite(frame), swim_position, swim.tile.x + swim.tile.y + (direction.x + direction.y) * 0.32, true)
 	swim_node.add_child(_make_peg_number(swim, direction, swim_position - swim_node.position))
-	if angler != null and angler.style != "float":
-		_add_bite_lights(angler, frame, swim_node, swim_position - swim_node.position)
+	if angler != null:
+		var gear := AnglerGear.new()
+		gear.position = swim_position - swim_node.position
+		gear.set_up(swim_sheet, frame, swim.peg)
+		swim_node.add_child(gear)
+		_gear[angler.id] = gear
 	if stays_overnight:
 		var bivvy_look := ("snow_" if look.is_snowy() else "") + ("night" if look.is_night else "day")
 		if bivvy_look == "snow_day":
@@ -340,39 +345,19 @@ func _add_swim(sim: Simulation, swim: Swim, look: LakeLook) -> void:
 
 # --- Bite alarms --------------------------------------------------------------------------
 
-## A small light on each rod's alarm, hidden until there's a bite.
-func _add_bite_lights(angler: Angler, frame: String, swim_node: Node2D, swim_offset: Vector2) -> void:
-	var lights: Array[Node2D] = []
-	var spots := swim_sheet.frame_points(frame, "bite_alarm_lights")
-	for rod in spots.size():
-		var light := Node2D.new()
-		light.position = swim_offset + spots[rod]
-		light.visible = false
-		var glow := effects_sheet.make_sprite("glow")
-		glow.scale *= BITE_GLOW_RADIUS / GLOW_SPRITE_RADIUS
-		glow.modulate = Color(BITE_LIGHT_COLOURS[rod], 0.85)
-		light.add_child(glow)
-		light.add_child(effects_sheet.make_sprite("light_core"))
-		swim_node.add_child(light)
-		lights.append(light)
-	_bite_lights[angler.id] = lights
-
-
 ## Carp anglers' alarms sound on a bite. Float anglers just watch the float.
 func _on_fish_caught(_record: CatchRecord, angler: Angler, _fish: Fish, _is_species_record: bool, _is_first_catch: bool) -> void:
 	if angler.style != "float":
 		_bites[angler.id] = {"started": Time.get_ticks_msec(), "rod": randi() % 2}
 
 
-func _flash_bite_lights() -> void:
+func _show_bites() -> void:
 	for angler_id: int in _bites.keys():
 		var bite: Dictionary = _bites[angler_id]
 		var elapsed: int = Time.get_ticks_msec() - bite.started
-		var is_over := elapsed >= BITE_MILLISECONDS
-		var lights: Array = _bite_lights.get(angler_id, [])
-		for rod in lights.size():
-			(lights[rod] as Node2D).visible = not is_over and rod == bite.rod and elapsed / BITE_FLASH_MILLISECONDS % 2 == 0
-		if is_over:
+		if _gear.has(angler_id):
+			(_gear[angler_id] as AnglerGear).show_bite(bite.rod, elapsed)
+		if elapsed >= AnglerGear.BITE_MILLISECONDS:
 			_bites.erase(angler_id)
 
 

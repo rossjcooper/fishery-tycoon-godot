@@ -55,12 +55,15 @@ The conversion plan is the doc "Fishery Tycoon: Godot conversion guide" (10 phas
 ## The lake
 - `LakeView` draws the map and what's on it, `LakeFishShadows` the fish, `LakeLeaps` leaps and splashes, `LakePopUps` the messages over swims, `LakeRipples` rings on the water,
   `LakeLight` night, dawn, weather and bivvy glow. `LakeBirds`/`LakeBird`,
-  `LakeOtter` and `LakePoacher` are as named; `PoacherMarker` is the torch and "Tap to chase off". Canvas layers: map 0,
-  light 2, glow 3, poacher marker 4, HUD 10.
+  `LakeOtter` and `LakePoacher` are as named; `PoacherMarker` is the torch and "Tap to chase off". `AnglerGear` is
+  the moving tackle (bobbins, alarm lights, floats), `LakeSparkles` and `LakeWeather` the glints, rain, snow and leaves.
+  Canvas layers: map 0, weather 1, light 2, glow 3, poacher marker 4, HUD 10.
 - `LakeView` throws away and redraws swims, anglers and cars when anything about them changes, so anything that must
   last longer (a bite) is kept by angler id, not on the node.
 - Run `godot --headless --script res://tests/test_lake_view.gd` and `test_wildlife.gd` after changes here.
 - A `--script` test can't name a class that uses an autoload (`LakeBird`, `LakeView`...) as a type: use the base type.
+- Sprite sheets: `CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tools/sprite_export/export_sprites.js
+  ../fishery-tycoon/index.html <folder> <sheet>` re-renders one. Never over a sheet Ross has hand-edited.
 
 ## Saves
 - A new field in a state class needs adding to both its encode and decode in `SaveCodec`. If old saves need
